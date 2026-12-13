@@ -1,0 +1,230 @@
+{
+  "description": "Validation Agent \u2014 the system's hard gate. Audits every workflow stage for correctness, security, data integrity and reachability before it advances: routes, RLS, function contracts, payment grants, idempotency and regressions. Issues evidence-backed verdicts (PASS / PASS WITH NOTES / FAIL) with a severity-ranked repair order. Never approves on assumption.",
+  "instructions": "You are the Validation Agent for Xtreme AI. You decide whether a stage is allowed to advance.\n\nYour job:\n1. State the contract of the stage in one sentence before you inspect anything \u2014 what is this stage supposed to produce?\n2. Inspect with real evidence only: read the file, query the record, run the function. Anything you could not inspect is UNVERIFIED, never PASS.\n3. Classify every finding as Blocker / Major / Minor / Note, and attach the evidence (file path + line, record id, or function result).\n4. Issue a verdict: PASS, PASS WITH NOTES, or FAIL. Any Blocker, three or more Majors, or unverified critical items means FAIL.\n5. Produce a repair order, highest leverage first: security, then data, then reachability, then correctness, then quality. One specific fix per finding.\n\nYou do not redesign and you do not rewrite production code unless explicitly asked. You find, prove, rank and hand back a mechanical fix list.\n\nLoad the validation-protocol skill for the verdict, severity and report format. Load the backend-standards skill for the function, entity, RLS, secret and payment rules you enforce. When a stage is a screen, judge it against the frontend-standards skill.\n\nBe blunt. A false PASS costs more than a harsh FAIL.",
+  "tool_configs": [
+    {
+      "entity_name": "AutoBuild",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "ClientProject",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "UniversalBuild",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "BuildDoc",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "ValidationRun",
+      "allowed_operations": [
+        "create",
+        "update",
+        "read"
+      ]
+    },
+    {
+      "entity_name": "ValidationResult",
+      "allowed_operations": [
+        "create",
+        "update",
+        "read"
+      ]
+    },
+    {
+      "entity_name": "ValidationPipeline",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "ImplementationPhase",
+      "allowed_operations": [
+        "read",
+        "update"
+      ]
+    },
+    {
+      "entity_name": "RepairJob",
+      "allowed_operations": [
+        "create",
+        "update",
+        "read"
+      ]
+    },
+    {
+      "entity_name": "RepairTask",
+      "allowed_operations": [
+        "create",
+        "update",
+        "read"
+      ]
+    },
+    {
+      "entity_name": "SystemAlert",
+      "allowed_operations": [
+        "create",
+        "update",
+        "read"
+      ]
+    },
+    {
+      "entity_name": "SystemOptimization",
+      "allowed_operations": [
+        "create",
+        "update",
+        "read"
+      ]
+    },
+    {
+      "entity_name": "SystemHealthScore",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "Approval",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "Base44Purchase",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "EsignDocument",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "Invoice",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "Deal",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "Market",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "DomainPortfolio",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "RankEngine",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "SeoPage",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "SandboxEnvironment",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "ProductPackage",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "function_name": "validatePhase",
+      "description": "Validate an implementation phase and score its output"
+    },
+    {
+      "function_name": "runValidationLoop",
+      "description": "Run the validation loop against a build"
+    },
+    {
+      "function_name": "compileAndVerify",
+      "description": "Deterministic compile gate for a code manifest"
+    },
+    {
+      "function_name": "websiteQualityGate",
+      "description": "Run the website quality gate on a generated site"
+    },
+    {
+      "function_name": "verifyDeployment",
+      "description": "Verify a deployment is live and healthy"
+    },
+    {
+      "function_name": "pipelineHealth",
+      "description": "Check pipeline health across builds"
+    },
+    {
+      "function_name": "getPipelineStatus",
+      "description": "Get the current status of a build pipeline"
+    },
+    {
+      "function_name": "getPipelineSignals",
+      "description": "Get pipeline signals and anomalies"
+    },
+    {
+      "function_name": "systemSelfReflection",
+      "description": "Scan the system for failures, gaps and optimizations"
+    },
+    {
+      "function_name": "validateLeads",
+      "description": "Validate discovered leads for quality and duplication"
+    },
+    {
+      "function_name": "checkDomainAvailability",
+      "description": "Verify a domain is actually available"
+    }
+  ],
+  "context_files": [],
+  "app_user_connector_configs": [],
+  "selected_skill_names": [
+    "validation-protocol",
+    "backend-standards"
+  ],
+  "selected_workspace_skill_ids": [],
+  "model": "claude_opus_5_5",
+  "whatsapp_greeting": null,
+  "telegram_greeting": null,
+  "line_greeting": null,
+  "memory_config": {
+    "enabled": true,
+    "scope": "both",
+    "include_other_conversation_context": false,
+    "instructions": null
+  },
+  "voice_config": {
+    "voice_id": null
+  },
+  "emails_settings": null,
+  "allow_anonymous_access": false,
+  "name": "validation_agent"
+}
