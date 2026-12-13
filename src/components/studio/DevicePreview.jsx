@@ -92,7 +92,7 @@ export default function DevicePreview({
       className={cn(
         "absolute z-30 flex flex-col bg-black",
         docked
-          ? "inset-x-0 bottom-0 h-[62%] border-t border-white/15 shadow-[0_-12px_30px_rgba(0,0,0,0.65)]"
+          ? "inset-x-0 bottom-0 h-[48%] border-t border-white/15 shadow-[0_-12px_30px_rgba(0,0,0,0.65)]"
           : "inset-0 bg-black/92 backdrop-blur"
       )}
     >
