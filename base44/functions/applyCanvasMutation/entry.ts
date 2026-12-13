@@ -126,7 +126,9 @@ Deno.serve(async (req: Request) => {
       (next.applied.length
         ? `Updated the canvas: ${next.applied.join(", ")}.`
         : "I didn't find a change in that instruction.");
-    if (agentText) {
+    // Silent mutations (drag, inline edit, reset) only record chat when the
+    // caller actually said something.
+    if (userText && agentText) {
       chat.push({
         id: `m_${stamp}a`,
         role: "agent",

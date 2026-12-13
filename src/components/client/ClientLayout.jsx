@@ -1,6 +1,9 @@
+import { useState } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
-import { LogOut, ArrowLeft, Hammer } from "lucide-react";
+import { LogOut, ArrowLeft, Hammer, Sparkles } from "lucide-react";
+import { cn } from "@/lib/utils";
+import StudioWorkspace from "@/components/studio/StudioWorkspace";
 import { Image } from "@/components/ui/image";
 import { LOGO_ICON } from "@/lib/brandAssets";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -20,6 +23,7 @@ export default function ClientLayout({ user }) {
   const navigate = useNavigate();
   const { setPreview, clearPreview } = usePreview();
   const autoBuild = useAutoBuild();
+  const [studioOpen, setStudioOpen] = useState(false);
 
   const logout = async () => {
     clearPreview();
@@ -54,7 +58,18 @@ export default function ClientLayout({ user }) {
             <ArrowLeft className="h-3.5 w-3.5" /> Exit Preview
           </button>
         )}
-        <ThemeToggle className="ml-auto flex items-center gap-1.5 rounded-md border border-white/15 px-2.5 py-1.5 text-xs text-white/70 hover:bg-white/5" />
+        <button
+          onClick={() => setStudioOpen((v) => !v)}
+          className={cn(
+            "ml-auto flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors",
+            studioOpen
+              ? "border-amber-400 bg-amber-400 text-black"
+              : "border-amber-400 text-amber-400 hover:bg-amber-400/10"
+          )}
+        >
+          <Sparkles className="h-3.5 w-3.5" /> {studioOpen ? "Hide studio" : "Build Studio"}
+        </button>
+        <ThemeToggle className="flex items-center gap-1.5 rounded-md border border-white/15 px-2.5 py-1.5 text-xs text-white/70 hover:bg-white/5" />
         <span className="hidden text-xs text-white/50 sm:inline">{user?.email || ""}</span>
         <button onClick={logout} className="flex items-center gap-1.5 rounded-md border border-white/15 px-2.5 py-1.5 text-xs text-white/70 hover:bg-white/5">
           <LogOut className="h-3.5 w-3.5" /> Sign out
@@ -63,10 +78,28 @@ export default function ClientLayout({ user }) {
 
       <ClientTimeline />
 
-      <main className="flex-1 overflow-y-auto p-4 pb-24 sm:p-6 sm:pb-28">
-        <ClientErrorBoundary>
-          <Outlet />
-        </ClientErrorBoundary>
+      <main
+        className={cn(
+          "flex min-h-0 flex-1 flex-col",
+          studioOpen ? "overflow-hidden" : "overflow-y-auto p-4 pb-24 sm:p-6 sm:pb-28"
+        )}
+      >
+        {studioOpen ? (
+          <div className="flex min-h-0 flex-1 flex-col xl:flex-row">
+            <div className="min-h-0 flex-1 overflow-y-auto p-4 pb-24 sm:p-6 xl:pb-6">
+              <ClientErrorBoundary>
+                <Outlet />
+              </ClientErrorBoundary>
+            </div>
+            <div className="h-[60vh] min-h-0 shrink-0 border-t border-white/10 p-2 xl:h-auto xl:w-[560px] xl:border-l xl:border-t-0">
+              <StudioWorkspace embedded buildId={autoBuild.activeBuildId} />
+            </div>
+          </div>
+        ) : (
+          <ClientErrorBoundary>
+            <Outlet />
+          </ClientErrorBoundary>
+        )}
       </main>
 
       <StepCoach />

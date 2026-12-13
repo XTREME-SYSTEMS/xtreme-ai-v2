@@ -167,6 +167,12 @@ export function applyOperations(canvas: any, rawOps: any[] = []) {
   const applied: string[] = [];
 
   const num = (v: any, fallback: number) => (Number.isFinite(Number(v)) ? Number(v) : fallback);
+  // LLM output often carries nulls for untouched fields — never let those wipe
+  // an existing value.
+  const clean = (obj: any) =>
+    Object.fromEntries(
+      Object.entries(obj || {}).filter(([, v]) => v !== null && v !== undefined)
+    );
 
   for (const raw of rawOps) {
     const op: any = typeof raw === "string" ? { op: raw } : raw || {};
@@ -181,7 +187,7 @@ export function applyOperations(canvas: any, rawOps: any[] = []) {
         subtitle: n.subtitle || "",
         x: num(n.x, CANVAS_GRID.sectionX),
         y: num(n.y, 700),
-        data: n.data && typeof n.data === "object" ? n.data : {},
+        data: n.data && typeof n.data === "object" ? clean(n.data) : {},
       };
       const idx = nodes.findIndex((x) => x.id === node.id);
       if (idx >= 0) nodes[idx] = { ...nodes[idx], ...node };
@@ -199,7 +205,7 @@ export function applyOperations(canvas: any, rawOps: any[] = []) {
         ...(patch.type !== undefined && CANVAS_NODE_TYPES.includes(patch.type) ? { type: patch.type } : {}),
         ...(patch.x !== undefined ? { x: num(patch.x, current.x) } : {}),
         ...(patch.y !== undefined ? { y: num(patch.y, current.y) } : {}),
-        data: patch.data && typeof patch.data === "object" ? { ...(current.data || {}), ...patch.data } : current.data || {},
+        data: patch.data && typeof patch.data === "object" ? { ...(current.data || {}), ...clean(patch.data) } : current.data || {},
       };
       applied.push(`updated "${nodes[idx].title}"`);
     } else if (kind === "move_node") {
