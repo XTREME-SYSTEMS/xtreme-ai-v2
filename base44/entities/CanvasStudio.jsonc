@@ -99,6 +99,16 @@
               },
               "record_id": {
                 "type": "string"
+              },
+              "contact_name": {
+                "type": "string",
+                "description": "Google contact this block was personalized for"
+              },
+              "contact_email": {
+                "type": "string"
+              },
+              "contact_company": {
+                "type": "string"
               }
             }
           }
@@ -190,6 +200,19 @@
     "last_mutation": {
       "type": "string",
       "description": "Comma-separated list of the last applied operations"
+    },
+    "sheet_id": {
+      "type": "string",
+      "description": "Google Sheet this canvas syncs to (created on first sync)"
+    },
+    "sheet_url": {
+      "type": "string",
+      "description": "Open link for the synced Google Sheet"
+    },
+    "last_sheet_sync": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the canvas was last written to Google Sheets"
     }
   },
   "required": [

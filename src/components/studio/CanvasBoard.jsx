@@ -10,7 +10,9 @@ const NODE_H = 84;
 // The live canvas: nodes positioned on a dotted grid, edges drawn behind them.
 // Drag positions are local while the pointer is down and committed to the
 // canvas record on release.
-export default function CanvasBoard({ nodes, edges, selectedId, onSelect, onMove, onRename, busy }) {
+export default function CanvasBoard({
+  nodes, edges, selectedId, onSelect, onMove, onPatch, onDropItem, busy,
+}) {
   const [scale, setScale] = useState(0.85);
   const [localPos, setLocalPos] = useState({});
   const dragRef = useRef(null);
@@ -88,6 +90,26 @@ export default function CanvasBoard({ nodes, edges, selectedId, onSelect, onMove
     }
   };
 
+  // Drop a contact or a template from the side panel: convert the pointer
+  // position into board coordinates (accounting for scroll and zoom).
+  const handleDrop = (e) => {
+    e.preventDefault();
+    const raw = e.dataTransfer.getData("application/x-studio-item");
+    if (!raw || !onDropItem) return;
+    let item = null;
+    try {
+      item = JSON.parse(raw);
+    } catch {
+      return;
+    }
+    const el = boardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = (e.clientX - rect.left + el.scrollLeft) / scale - NODE_W / 2;
+    const y = (e.clientY - rect.top + el.scrollTop) / scale - NODE_H / 2;
+    onDropItem(item, Math.max(0, Math.round(x)), Math.max(0, Math.round(y)));
+  };
+
   return (
     <div className="relative min-h-0 flex-1 overflow-hidden bg-[#060606]">
       <div
@@ -99,6 +121,11 @@ export default function CanvasBoard({ nodes, edges, selectedId, onSelect, onMove
         onPointerDown={(e) => {
           if (e.target === boardRef.current) onSelect(null);
         }}
+        onDragOver={(e) => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = "copy";
+        }}
+        onDrop={handleDrop}
       >
         <div style={{ width: BOARD_WIDTH * scale, height: boardHeight * scale }} className="relative">
           <div
@@ -147,7 +174,7 @@ export default function CanvasBoard({ nodes, edges, selectedId, onSelect, onMove
                 selected={selectedId === node.id}
                 onSelect={onSelect}
                 onDragStart={handleDragStart}
-                onRename={(title) => onRename(node.id, title)}
+                onPatch={(patch) => onPatch(node.id, patch)}
               />
             ))}
           </div>

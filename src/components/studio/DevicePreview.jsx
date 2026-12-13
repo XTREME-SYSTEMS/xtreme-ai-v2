@@ -82,11 +82,20 @@ function PreviewSite({ model }) {
   );
 }
 
-export default function DevicePreview({ model, device, onDeviceChange, onClose, onReset, resetting }) {
+export default function DevicePreview({
+  model, device, onDeviceChange, onClose, onReset, resetting, docked = false,
+}) {
   const width = DEVICE_WIDTH[device] || DEVICE_WIDTH.desktop;
 
   return (
-    <div className="absolute inset-0 z-30 flex flex-col bg-black/92 backdrop-blur">
+    <div
+      className={cn(
+        "absolute z-30 flex flex-col bg-black",
+        docked
+          ? "inset-x-0 bottom-0 h-[62%] border-t border-white/15 shadow-[0_-12px_30px_rgba(0,0,0,0.65)]"
+          : "inset-0 bg-black/92 backdrop-blur"
+      )}
+    >
       <div className="flex flex-wrap items-center gap-2 border-b border-white/10 px-3 py-2">
         <div className="flex items-center gap-1 rounded-lg border border-white/15 p-0.5">
           {PREVIEW_DEVICES.map((d) => {

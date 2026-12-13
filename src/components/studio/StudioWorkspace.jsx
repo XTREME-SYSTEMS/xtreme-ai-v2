@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  AlertCircle, Loader2, MessageSquare, MonitorPlay, Plus, RotateCcw, Sparkles, Layers,
+  AlertCircle, LayoutTemplate, Loader2, MessageSquare, MonitorPlay, Plus, Redo2, RotateCcw,
+  Sparkles, Layers, Undo2,
 } from "lucide-react";
 import useCanvasStudio from "@/hooks/useCanvasStudio";
 import { previewModel } from "@/lib/canvasStudio";
@@ -10,6 +11,8 @@ import ChatPanel from "./ChatPanel";
 import CanvasBoard from "./CanvasBoard";
 import NodeInspector from "./NodeInspector";
 import DevicePreview from "./DevicePreview";
+import StudioSidePanel from "./StudioSidePanel";
+import SyncToSheetsButton from "./SyncToSheetsButton";
 
 // Chat agent + live canvas. `embedded` docks it beside the existing pipeline
 // steps (tabbed); the standalone page shows chat and canvas side by side.
@@ -19,6 +22,7 @@ export default function StudioWorkspace({ canvasId, buildId, embedded = false })
   const [previewOpen, setPreviewOpen] = useState(false);
   const [device, setDevice] = useState("desktop");
   const [tab, setTab] = useState(embedded ? "chat" : "canvas");
+  const [panel, setPanel] = useState(null);
   const navigate = useNavigate();
 
   const canvas = studio.canvas;
@@ -42,6 +46,39 @@ export default function StudioWorkspace({ canvasId, buildId, embedded = false })
 
   const openRecord = (data) => {
     if (data?.record_entity === "AutoBuild") navigate("/auto-builder");
+  };
+
+  // A dropped contact becomes a personalized marketing block; a dropped
+  // template becomes its own section or step at the same spot.
+  const handleDropItem = (item, x, y) => {
+    if (item?.kind === "contact" && item.contact) {
+      const c = item.contact;
+      const first = (c.name || "").split(" ")[0] || "there";
+      const company = c.company ? ` at ${c.company}` : "";
+      studio.addNodeAt(
+        {
+          type: "section",
+          title: `Personalized: ${c.name || c.email}`,
+          subtitle: [c.company, c.email].filter(Boolean).join(" · "),
+          data: {
+            headline: `Hi ${first} — ready for your flooring upgrade${company}?`,
+            body: `A proposal built for ${c.name || "you"}${company}: premium epoxy systems, scheduled around your timeline.`,
+            cta: "Book your walkthrough",
+            contact_name: c.name || "",
+            contact_email: c.email || "",
+            contact_company: c.company || "",
+          },
+        },
+        x,
+        y
+      );
+      setPanel(null);
+      return;
+    }
+    if (item?.kind === "template" && item.template) {
+      studio.addNodeAt(item.template, x, y);
+      setPanel(null);
+    }
   };
 
   if (studio.loading) {
@@ -83,7 +120,43 @@ export default function StudioWorkspace({ canvasId, buildId, embedded = false })
             {nodes.length} nodes · v{canvas.version || 1}
           </div>
         </div>
-        <div className="ml-auto flex items-center gap-1.5">
+        <div className="ml-auto flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={studio.undo}
+            disabled={!studio.canUndo || studio.busy}
+            title="Undo"
+            aria-label="Undo"
+            className="rounded-md border border-white/15 p-1 text-white/60 transition-colors hover:border-amber-400/50 hover:text-amber-300 disabled:opacity-30"
+          >
+            <Undo2 className="h-3 w-3" />
+          </button>
+          <button
+            type="button"
+            onClick={studio.redo}
+            disabled={!studio.canRedo || studio.busy}
+            title="Redo"
+            aria-label="Redo"
+            className="rounded-md border border-white/15 p-1 text-white/60 transition-colors hover:border-amber-400/50 hover:text-amber-300 disabled:opacity-30"
+          >
+            <Redo2 className="h-3 w-3" />
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setPanel((p) => (p ? null : "contacts"));
+              setTab("canvas");
+            }}
+            title="Contacts and blocks"
+            className={cn(
+              "flex items-center gap-1 rounded-md border px-2 py-1 text-[10px] font-medium transition-colors",
+              panel
+                ? "border-amber-400 bg-amber-400 text-black"
+                : "border-white/15 text-white/65 hover:border-amber-400/50 hover:text-amber-300"
+            )}
+          >
+            <LayoutTemplate className="h-3 w-3" /> Library
+          </button>
           <button
             type="button"
             onClick={() => studio.addNode("section")}
@@ -92,10 +165,17 @@ export default function StudioWorkspace({ canvasId, buildId, embedded = false })
           >
             <Plus className="h-3 w-3" /> Section
           </button>
+          <SyncToSheetsButton canvasId={canvas.id} />
           <button
             type="button"
-            onClick={() => setPreviewOpen(true)}
-            className="flex items-center gap-1 rounded-md bg-amber-400 px-2 py-1 text-[10px] font-bold text-black transition-opacity hover:opacity-90"
+            onClick={() => {
+              setPreviewOpen((v) => !v);
+              setTab("canvas");
+            }}
+            className={cn(
+              "flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-bold text-black transition-opacity hover:opacity-90",
+              previewOpen ? "bg-amber-300" : "bg-amber-400"
+            )}
           >
             <MonitorPlay className="h-3 w-3" /> Preview
           </button>
@@ -162,13 +242,16 @@ export default function StudioWorkspace({ canvasId, buildId, embedded = false })
             !embedded && "lg:flex"
           )}
         >
+          {panel && <StudioSidePanel onClose={() => setPanel(null)} />}
+
           <CanvasBoard
             nodes={nodes}
             edges={edges}
             selectedId={selectedId}
             onSelect={setSelectedId}
             onMove={studio.moveNode}
-            onRename={(id, title) => studio.updateNode(id, { title })}
+            onPatch={studio.updateNode}
+            onDropItem={handleDropItem}
             busy={studio.busy}
           />
 
@@ -182,19 +265,22 @@ export default function StudioWorkspace({ canvasId, buildId, embedded = false })
               onOpenRecord={openRecord}
             />
           )}
+
+          {/* Live device frame — docked so the canvas stays editable above it
+              and every change re-renders here immediately. */}
+          {previewOpen && (
+            <DevicePreview
+              model={model}
+              device={device}
+              docked
+              onDeviceChange={setDevice}
+              onClose={() => setPreviewOpen(false)}
+              onReset={studio.resetSandbox}
+              resetting={studio.busy}
+            />
+          )}
         </div>
       </div>
-
-      {previewOpen && (
-        <DevicePreview
-          model={model}
-          device={device}
-          onDeviceChange={setDevice}
-          onClose={() => setPreviewOpen(false)}
-          onReset={studio.resetSandbox}
-          resetting={studio.busy}
-        />
-      )}
     </div>
   );
 }

@@ -227,6 +227,26 @@ export function applyOperations(canvas: any, rawOps: any[] = []) {
     } else if (kind === "remove_edge") {
       edges = edges.filter((e) => e.id !== op.id);
       applied.push("removed a connection");
+    } else if (kind === "replace_graph") {
+      // Undo / redo: restore a whole snapshot of the graph in one step.
+      const nextNodes = Array.isArray(op.nodes) ? op.nodes : nodes;
+      const nextEdges = Array.isArray(op.edges) ? op.edges : edges;
+      nodes = nextNodes
+        .filter((n: any) => n && typeof n === "object")
+        .map((n: any) => ({
+          id: n.id || uid("n"),
+          type: CANVAS_NODE_TYPES.includes(n.type) ? n.type : "section",
+          title: n.title || "Untitled node",
+          subtitle: n.subtitle || "",
+          x: num(n.x, CANVAS_GRID.sectionX),
+          y: num(n.y, 700),
+          data: n.data && typeof n.data === "object" ? clean(n.data) : {},
+        }));
+      const ids = new Set(nodes.map((n: any) => n.id));
+      edges = nextEdges.filter(
+        (e: any) => e && ids.has(e.from) && ids.has(e.to)
+      );
+      applied.push("restored a previous canvas state");
     } else if (kind === "reset_sandbox") {
       sandbox = { ...sandbox, preview_open: false, last_reset: new Date().toISOString() };
       applied.push("reset the sandbox");
