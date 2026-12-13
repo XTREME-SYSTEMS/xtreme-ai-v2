@@ -87,6 +87,7 @@ import SerpBlueprint from '@/pages/SerpBlueprint';
 import PipelineDashboard from '@/pages/PipelineDashboard';
 import DomainAcquisition from '@/pages/DomainAcquisition';
 import Login from '@/pages/Login';
+import OAuthConsent from '@/pages/OAuthConsent';
 import Register from '@/pages/Register';
 import ForgotPassword from '@/pages/ForgotPassword';
 import ResetPassword from '@/pages/ResetPassword';
@@ -173,6 +174,7 @@ const AuthenticatedApp = () => {
       <Route path="/register" element={<Register />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
+      <Route path="/oauth/consent" element={<OAuthConsent />} />
       <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
         <Route element={<Layout />}>
           <Route path="/client-portal" element={<Dashboard />} />
