@@ -18,7 +18,7 @@ export default function StudioWorkspace({ canvasId, buildId, embedded = false })
   const [selectedId, setSelectedId] = useState(null);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [device, setDevice] = useState("desktop");
-  const [tab, setTab] = useState("canvas");
+  const [tab, setTab] = useState(embedded ? "chat" : "canvas");
   const navigate = useNavigate();
 
   const canvas = studio.canvas;
@@ -135,7 +135,7 @@ export default function StudioWorkspace({ canvasId, buildId, embedded = false })
         })}
       </div>
 
-      <div className={cn("relative min-h-0 flex-1", embedded ? "flex flex-col" : "lg:grid lg:grid-cols-[340px_minmax(0,1fr)]")}>
+      <div className={cn("relative min-h-0 flex-1 flex-col", !embedded && "lg:grid lg:grid-cols-[340px_minmax(0,1fr)]")}>
         {/* Chat */}
         <div
           className={cn(

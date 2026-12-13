@@ -104,6 +104,9 @@ export default function CanvasBoard({ nodes, edges, selectedId, onSelect, onMove
           <div
             className="absolute left-0 top-0 origin-top-left"
             style={{ width: BOARD_WIDTH, height: boardHeight, transform: `scale(${scale})` }}
+            onPointerDown={(e) => {
+              if (e.target === e.currentTarget) onSelect(null);
+            }}
           >
             {/* dotted grid */}
             <div

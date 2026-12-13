@@ -52,13 +52,18 @@ export default function useCanvasStudio({ canvasId, buildId }) {
     if (!canvas?.id) return;
     const id = canvas.id;
     const unsubscribe = base44.entities.CanvasStudio.subscribe((event) => {
-      if (!event || event.id !== id) return;
+      if (!event || (event.id && event.id !== id)) return;
       if (event.type === "delete") {
         setCanvas(null);
         setError("This canvas was deleted.");
-      } else if (event.data) {
-        setCanvas(event.data);
+        return;
       }
+      if (event.data && event.data.id === id) {
+        setCanvas(event.data);
+        return;
+      }
+      // Some payloads only carry the id — refetch so the canvas stays live.
+      base44.entities.CanvasStudio.get(id).then(setCanvas).catch(() => {});
     });
     return unsubscribe;
   }, [canvas?.id]);

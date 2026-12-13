@@ -67,7 +67,8 @@ export default function ClientLayout({ user }) {
               : "border-amber-400 text-amber-400 hover:bg-amber-400/10"
           )}
         >
-          <Sparkles className="h-3.5 w-3.5" /> {studioOpen ? "Hide studio" : "Build Studio"}
+          <Sparkles className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">{studioOpen ? "Hide studio" : "Build Studio"}</span>
         </button>
         <ThemeToggle className="flex items-center gap-1.5 rounded-md border border-white/15 px-2.5 py-1.5 text-xs text-white/70 hover:bg-white/5" />
         <span className="hidden text-xs text-white/50 sm:inline">{user?.email || ""}</span>
@@ -91,7 +92,7 @@ export default function ClientLayout({ user }) {
                 <Outlet />
               </ClientErrorBoundary>
             </div>
-            <div className="h-[60vh] min-h-0 shrink-0 border-t border-white/10 p-2 xl:h-auto xl:w-[560px] xl:border-l xl:border-t-0">
+            <div className="h-[60vh] min-h-0 shrink-0 border-t border-white/10 p-2 xl:h-full xl:w-[560px] xl:border-l xl:border-t-0">
               <StudioWorkspace embedded buildId={autoBuild.activeBuildId} />
             </div>
           </div>

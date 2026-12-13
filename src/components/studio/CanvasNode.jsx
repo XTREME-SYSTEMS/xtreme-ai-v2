@@ -34,6 +34,16 @@ export default function CanvasNode({ node, selected, onSelect, onDragStart, onRe
   return (
     <div
       style={{ left: node.x || 0, top: node.y || 0 }}
+      role="button"
+      tabIndex={0}
+      aria-label={`${meta.label}: ${node.title}`}
+      onFocus={() => onSelect(node.id)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect(node.id);
+        }
+      }}
       onPointerDown={(e) => onDragStart(e, node)}
       className={cn(
         "absolute w-[212px] cursor-grab touch-none select-none rounded-xl border bg-zinc-950/95 p-3 shadow-lg shadow-black/60 backdrop-blur transition-colors active:cursor-grabbing",
