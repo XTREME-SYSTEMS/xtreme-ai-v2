@@ -1,0 +1,191 @@
+{
+  "name": "UniversalBuild",
+  "type": "object",
+  "description": "A build produced by the Prompt Transformer. A minimal goal is maximized into a full brief, benchmarked against the top 3 similar systems, researched for the industry locally, regionally and nationally, checked against free open-source GitHub projects and free LLM options, and then expanded into a complete document set (stored as BuildDoc records).",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Short generated title for this build"
+    },
+    "goal": {
+      "type": "string",
+      "description": "The raw, minimal goal the user typed"
+    },
+    "industry": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string",
+      "description": "City / region the build is aimed at, used for local research"
+    },
+    "target_stack": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Platforms the user wants considered, e.g. aws, github, vercel, chatgpt, openai, base44"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "maximizing",
+        "researching",
+        "writing",
+        "complete",
+        "failed"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "yellow",
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "draft"
+    },
+    "maximized_prompt": {
+      "type": "string",
+      "description": "The expanded, architect-grade brief"
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "success_metrics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stack": {
+      "type": "object",
+      "properties": {
+        "frontend": {
+          "type": "string"
+        },
+        "backend": {
+          "type": "string"
+        },
+        "database": {
+          "type": "string"
+        },
+        "auth": {
+          "type": "string"
+        },
+        "deploy": {
+          "type": "string"
+        },
+        "ai": {
+          "type": "string"
+        },
+        "mcp": {
+          "type": "string"
+        }
+      }
+    },
+    "benchmarks": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Top 3 rated similar systems with strengths, weaknesses and source URL"
+    },
+    "industry_research": {
+      "type": "object",
+      "description": "Local, regional and national market findings plus sources"
+    },
+    "open_source": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Free, actively maintained GitHub projects that could be used or adapted"
+    },
+    "free_llms": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Free or free-tier LLM options with limits"
+    },
+    "standards": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "doc_count": {
+      "type": "number",
+      "default": 0
+    },
+    "error": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "goal"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

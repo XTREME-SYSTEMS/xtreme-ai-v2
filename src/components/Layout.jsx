@@ -81,6 +81,7 @@ const ARCHIVE_ITEMS = [
   { to: "/website-lab", label: "Website Lab", icon: Monitor },
   { to: "/marketing-lab", label: "Marketing Lab", icon: Megaphone },
   { section: "Registries" },
+  { to: "/prompt-transformer", label: "Prompt Transformer", icon: Sparkles },
   { to: "/capabilities", label: "Capability Registry", icon: Boxes },
   { to: "/generators", label: "Generator Registry", icon: Factory },
   { to: "/sources", label: "Scraper / Source Registry", icon: Database },

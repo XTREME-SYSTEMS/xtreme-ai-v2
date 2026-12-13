@@ -1,0 +1,77 @@
+{
+  "name": "BuildDoc",
+  "type": "object",
+  "description": "One document of a UniversalBuild's document set \u2014 vision, architecture, data schema, API spec, MCP server spec, plugin spec, skills, prompt system, memory system, credentials and security, sandbox environment, deployment, template generator, benchmark report, industry research, roadmap, budget and LLM plan, QA plan, launch checklist.",
+  "properties": {
+    "build_id": {
+      "type": "string",
+      "description": "UniversalBuild this document belongs to"
+    },
+    "key": {
+      "type": "string",
+      "description": "Stable identifier, e.g. vision, architecture, mcp-server"
+    },
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string",
+      "description": "One sentence describing the document"
+    },
+    "content": {
+      "type": "string",
+      "description": "Markdown body of the document"
+    },
+    "order": {
+      "type": "number",
+      "default": 0,
+      "description": "Position in the document set"
+    }
+  },
+  "required": [
+    "build_id",
+    "key",
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
