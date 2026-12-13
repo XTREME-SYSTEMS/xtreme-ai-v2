@@ -132,6 +132,7 @@ import EmployeeManagement from '@/pages/EmployeeManagement';
 import ProductCatalog from '@/pages/ProductCatalog';
 import LeadEngine from '@/pages/LeadEngine';
 import CouncilChamber from '@/pages/CouncilChamber';
+import BuildStudio from '@/pages/BuildStudio';
 import { PortalStudioProvider } from '@/lib/PortalStudioContext';
 import XtremeShell from '@/components/xtremeai/XtremeShell';
 import PortalStudio from '@/pages/portalstudio/PortalStudio';
@@ -280,6 +281,7 @@ const AuthenticatedApp = () => {
       <Route path="/product-catalog" element={<ProductCatalog />} />
       <Route path="/lead-engine" element={<LeadEngine />} />
       <Route path="/council-chamber" element={<CouncilChamber />} />
+      <Route path="/build-studio" element={<BuildStudio />} />
         </Route>
       </Route>
       {/* Xtreme AI — mobile device shell with bottom tab bar. Isolated

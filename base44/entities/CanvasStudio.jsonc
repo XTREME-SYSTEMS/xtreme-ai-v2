@@ -1,0 +1,272 @@
+{
+  "name": "CanvasStudio",
+  "type": "object",
+  "description": "A live build canvas \u2014 the shared source of truth for the chat-driven visual studio. Holds the nodes (build steps, website sections, brand and content blocks), the edges between them, the chat history with the studio agent, and the sandbox preview state. The app's MCP server exposes this entity, so an external GPT client reads and writes the same canvas, and realtime subscriptions keep every open studio in sync.",
+  "properties": {
+    "description": {
+      "type": "string",
+      "description": "Optional description (up to 1000 characters)",
+      "maxLength": 1000
+    },
+    "name": {
+      "type": "string",
+      "description": "Canvas name"
+    },
+    "owner_email": {
+      "type": "string",
+      "description": "Owner of the canvas. Row-level isolation."
+    },
+    "build_id": {
+      "type": "string",
+      "description": "AutoBuild this canvas belongs to (empty for a standalone canvas)"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "personal",
+        "build",
+        "client"
+      ],
+      "default": "personal",
+      "description": "personal = standalone studio canvas, build = canvas bound to an AutoBuild, client = canvas bound to a client project"
+    },
+    "nodes": {
+      "type": "array",
+      "description": "Canvas nodes \u2014 build steps, website sections, brand and content blocks",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "step",
+              "section",
+              "brand",
+              "content",
+              "asset"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "headline": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              },
+              "cta": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "tagline": {
+                "type": "string"
+              },
+              "primary": {
+                "type": "string"
+              },
+              "accent": {
+                "type": "string"
+              },
+              "voice": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "record_entity": {
+                "type": "string"
+              },
+              "record_id": {
+                "type": "string"
+              },
+              "contact_name": {
+                "type": "string",
+                "description": "Google contact this block was personalized for"
+              },
+              "contact_email": {
+                "type": "string"
+              },
+              "contact_company": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "description": "Connections between nodes",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "chat": {
+      "type": "array",
+      "description": "Conversation with the studio agent \u2014 shared by the in-app chat and any external MCP client",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "agent",
+              "system"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ops": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sandbox": {
+      "type": "object",
+      "description": "Sandbox preview state \u2014 device frame and last reset. Resetting never touches client records.",
+      "properties": {
+        "device": {
+          "type": "string",
+          "enum": [
+            "desktop",
+            "tablet",
+            "mobile"
+          ],
+          "default": "desktop"
+        },
+        "preview_open": {
+          "type": "boolean",
+          "default": false
+        },
+        "last_reset": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "version": {
+      "type": "number",
+      "default": 1,
+      "description": "Increments on every applied mutation"
+    },
+    "last_mutation": {
+      "type": "string",
+      "description": "Comma-separated list of the last applied operations"
+    },
+    "sheet_id": {
+      "type": "string",
+      "description": "Google Sheet this canvas syncs to (created on first sync)"
+    },
+    "sheet_url": {
+      "type": "string",
+      "description": "Open link for the synced Google Sheet"
+    },
+    "last_sheet_sync": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the canvas was last written to Google Sheets"
+    }
+  },
+  "required": [
+    "name",
+    "owner_email"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

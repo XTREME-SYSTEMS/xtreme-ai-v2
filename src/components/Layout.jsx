@@ -262,6 +262,19 @@ export default function Layout() {
             {COUNCIL_CHAMBER.label}
           </NavLink>
 
+          {/* Build Studio — chat agent + live canvas for the build pipeline */}
+          <NavLink
+            to="/build-studio"
+            onClick={() => setOpen(false)}
+            className={({ isActive }) => cn(
+              "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition-colors",
+              isActive ? "bg-amber-400/10 text-amber-400 font-semibold" : "text-white hover:bg-white/5"
+            )}
+          >
+            <LayoutTemplate className="h-4 w-4 shrink-0" />
+            Build Studio
+          </NavLink>
+
           {/* Employee Portal — for employees; admins see it too for oversight */}
           <NavLink
             to={EMPLOYEE_PORTAL.to}

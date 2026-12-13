@@ -4,7 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { useAutoBuild } from "@/lib/AutoBuildContext";
 import {
   Plus, Loader2, Trash2, Zap, Pause, Play, CheckCircle, AlertCircle,
-  Clock, ArrowRight, Hammer,
+  Clock, ArrowRight, Hammer, LayoutTemplate,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PRODUCT_TYPE_OPTIONS } from "@/lib/buildProductTypes";
@@ -241,6 +241,18 @@ export default function AutoBuilder() {
                     {b.industry && <><span>·</span><span className="truncate">{b.industry}</span></>}
                   </div>
                 </div>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    autoBuild.setActiveBuildId(b.id);
+                    navigate(`/build-studio?build=${b.id}`);
+                  }}
+                  title="Open in Build Studio"
+                  className="shrink-0 rounded p-1.5 text-white/30 transition-colors hover:text-amber-400"
+                >
+                  <LayoutTemplate className="h-3.5 w-3.5" />
+                </button>
                 <button
                   type="button"
                   onClick={(e) => toggleAutoAdvance(b, e)}
