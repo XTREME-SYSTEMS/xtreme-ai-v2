@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useState, useEffect } from "react";
-import { Globe, Eye, LogOut, Menu, X } from "lucide-react";
+import { X } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
 import { LOGO_ICON } from "@/lib/brandAssets";
@@ -10,7 +10,7 @@ import BrandLoader from "@/components/BrandLoader";
 import { usePreview } from "@/lib/PreviewContext";
 import ClientLayout from "@/components/client/ClientLayout";
 import PreviewAsClientModal from "@/components/admin/PreviewAsClientModal";
-import ThemeToggle from "@/components/ThemeToggle";
+import AdminHeader from "@/components/admin/AdminHeader";
 import { useAutoBuild } from "@/lib/AutoBuildContext";
 import { PRIMARY_NAV, NAV_GROUPS } from "@/lib/adminNav";
 import NavGroupMenu from "@/components/admin/nav/NavGroupMenu";
@@ -125,30 +125,13 @@ export default function Layout() {
 
       {/* Main */}
       <div className="flex flex-1 flex-col overflow-hidden">
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-amber-400/40 bg-white px-3 sm:px-4">
-          <button onClick={() => setOpen(true)} className="text-black/50 hover:text-black md:hidden"><Menu className="h-5 w-5" /></button>
-          <div className="flex min-w-0 items-center gap-2 text-xs">
-            <span className="whitespace-nowrap rounded-md border border-amber-400 bg-amber-400 px-2 py-1 font-mono font-semibold text-black">
-              {isAdmin ? "XTREME AI PIPELINE" : "BUSINESS GENERATOR"}
-            </span>
-            <span className="hidden truncate text-black/50 xl:inline">
-              {isAdmin ? "Autonomous growth factory · AI-driven pipeline" : "AI-powered business generation workflow"}
-            </span>
-          </div>
-          <div className="ml-auto flex shrink-0 items-center gap-2">
-            <span className="hidden truncate text-xs text-black/60 lg:inline">{user?.email || ""}</span>
-            <a href="/?view=site" target="_blank" rel="noopener noreferrer" title="View Public Site" className="flex items-center gap-1.5 rounded-lg border border-amber-400 px-2 py-1.5 text-xs font-medium text-black hover:bg-amber-400/10">
-              <Globe className="h-3.5 w-3.5" /><span className="hidden lg:inline">View Public Site</span>
-            </a>
-            <button onClick={() => setShowPreviewModal(true)} title="Preview as Client" className="flex items-center gap-1.5 rounded-lg border border-amber-400 px-2 py-1.5 text-xs font-medium text-black hover:bg-amber-400/10">
-              <Eye className="h-3.5 w-3.5" /><span className="hidden lg:inline">Preview as Client</span>
-            </button>
-            <ThemeToggle className="flex items-center gap-1.5 rounded-lg border border-amber-400 px-2 py-1.5 text-xs font-medium text-black hover:bg-amber-400/10" />
-            <button onClick={logout} title="Sign out" className="flex items-center gap-1.5 rounded-lg border border-amber-400 px-2 py-1.5 text-xs font-medium text-black hover:bg-amber-400/10">
-              <LogOut className="h-3.5 w-3.5" /><span className="hidden lg:inline">Sign out</span>
-            </button>
-          </div>
-        </header>
+        <AdminHeader
+          user={user}
+          isAdmin={isAdmin}
+          onMenuClick={() => setOpen(true)}
+          onLogout={logout}
+          onPreviewAsClient={() => setShowPreviewModal(true)}
+        />
         <main className="flex-1 overflow-y-auto p-4 sm:p-6">
           <Outlet />
         </main>
