@@ -92,8 +92,8 @@ export default function PipelineCatalog() {
       {/* Header */}
       <div className="rounded-xl border border-lime-400/30 bg-gradient-to-br from-lime-400/5 to-transparent p-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-lime-400/15">
-            <Layers className="h-5 w-5 text-lime-400" />
+          <div className="xa-gold flex h-10 w-10 items-center justify-center rounded-lg border border-black">
+            <Layers className="h-5 w-5 text-black" />
           </div>
           <div>
             <h1 className="text-xl font-semibold text-white">Pipeline Catalog</h1>
@@ -106,13 +106,13 @@ export default function PipelineCatalog() {
 
       {/* Quick-start bar — business name + product type */}
       <div className="rounded-xl border border-white/10 bg-zinc-950 p-4">
-        <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-lime-400">Quick Start</h2>
+        <h2 className="mb-3 text-[10px] font-bold uppercase tracking-[0.16em] text-black/45">Quick Start</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <input
             value={businessName}
             onChange={(e) => setBusinessName(e.target.value)}
             placeholder="Business name (optional — defaults to package/template name)…"
-            className="w-full rounded-lg border border-white/15 bg-black px-3 py-2 text-sm text-white placeholder-white/30 focus:border-lime-400 focus:outline-none"
+            className="w-full rounded-lg border border-black/15 bg-white px-3 py-2 text-sm text-black placeholder-black/35 transition-colors focus:border-black focus:outline-none focus:ring-2 focus:ring-amber-400/40"
           />
           <div className="flex flex-wrap gap-2">
             {PRODUCT_TYPE_OPTIONS.map((pt) => {
@@ -124,8 +124,10 @@ export default function PipelineCatalog() {
                   type="button"
                   onClick={() => setProductType(pt.value)}
                   className={cn(
-                    "flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors",
-                    active ? "border-lime-400 bg-lime-400/10 text-lime-300" : "border-white/15 text-white/50 hover:border-white/30"
+                    "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all",
+                    active
+                      ? "xa-gold border-black shadow-sm"
+                      : "border-black/15 bg-white text-black/55 hover:border-black hover:text-black"
                   )}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -138,7 +140,7 @@ export default function PipelineCatalog() {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-1 rounded-xl border border-white/10 bg-zinc-950 p-1">
+      <div className="flex gap-1 rounded-xl border border-black/10 bg-black/[0.03] p-1">
         {TABS.map((t) => {
           const Icon = t.icon;
           return (
@@ -147,13 +149,18 @@ export default function PipelineCatalog() {
               type="button"
               onClick={() => setTab(t.key)}
               className={cn(
-                "flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                tab === t.key ? "bg-lime-400/10 text-lime-300" : "text-white/50 hover:text-white/80"
+                "flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg border px-3 py-2 text-sm transition-all",
+                tab === t.key
+                  ? "border-black/10 bg-white font-semibold text-black shadow-sm"
+                  : "border-transparent text-black/55 hover:bg-white/60 hover:text-black"
               )}
             >
-              <Icon className="h-4 w-4" />
+              <Icon className="h-4 w-4 shrink-0" />
               {t.label}
-              <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] font-bold">{t.count}</span>
+              <span className={cn(
+                "rounded-full px-1.5 py-0.5 text-[10px] font-bold",
+                tab === t.key ? "bg-amber-400 text-black" : "bg-black/10 text-black/60"
+              )}>{t.count}</span>
             </button>
           );
         })}
@@ -177,11 +184,11 @@ export default function PipelineCatalog() {
                 className="group flex flex-col rounded-xl border border-white/10 bg-zinc-950 p-4 transition-colors hover:border-lime-400/40"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-lime-400/10">
-                    <Package className="h-4.5 w-4.5 text-lime-400" />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-black/10 bg-black/[0.03]">
+                    <Package className="h-4 w-4 text-black" />
                   </div>
                   {pkg.price_label && (
-                    <span className="rounded-full bg-lime-400/10 px-2 py-0.5 text-xs font-bold text-lime-300">{pkg.price_label}</span>
+                    <span className="rounded-full border border-black/10 bg-amber-400/25 px-2 py-0.5 text-xs font-bold text-black">{pkg.price_label}</span>
                   )}
                 </div>
                 <h3 className="mt-3 text-sm font-semibold text-white">{pkg.name}</h3>
@@ -190,7 +197,7 @@ export default function PipelineCatalog() {
                   <ul className="mt-3 space-y-1">
                     {pkg.deliverables.slice(0, 4).map((d, i) => (
                       <li key={i} className="flex items-center gap-1.5 text-[11px] text-white/40">
-                        <CheckCircle className="h-3 w-3 shrink-0 text-lime-400/60" />
+                        <CheckCircle className="h-3 w-3 shrink-0 text-black/35" />
                         {d}
                       </li>
                     ))}
@@ -200,7 +207,7 @@ export default function PipelineCatalog() {
                   type="button"
                   onClick={() => launchFromPackage(pkg)}
                   disabled={launching === pkg.id}
-                  className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-lg bg-lime-400 px-3 py-2 text-xs font-semibold text-black transition-colors hover:bg-lime-300 disabled:opacity-50"
+                  className="xa-gold mt-4 flex w-full items-center justify-center gap-1.5 rounded-lg border border-black px-3 py-2 text-xs font-bold transition-all hover:brightness-105 disabled:opacity-60"
                 >
                   {launching === pkg.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ArrowRight className="h-3.5 w-3.5" />}
                   {launching === pkg.id ? "Starting…" : "Start Pipeline"}
@@ -222,16 +229,16 @@ export default function PipelineCatalog() {
                 className="group flex flex-col rounded-xl border border-white/10 bg-zinc-950 p-4 transition-colors hover:border-lime-400/40"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-lime-400/10">
-                    <LayoutTemplate className="h-4.5 w-4.5 text-lime-400" />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-black/10 bg-black/[0.03]">
+                    <LayoutTemplate className="h-4 w-4 text-black" />
                   </div>
                   {tmpl.quality_score > 0 && (
-                    <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-white/60">★ {tmpl.quality_score}</span>
+                    <span className="rounded-full border border-black/10 bg-black/[0.04] px-2 py-0.5 text-[10px] font-bold text-black/60">★ {tmpl.quality_score}</span>
                   )}
                 </div>
                 <h3 className="mt-3 text-sm font-semibold text-white">{tmpl.name}</h3>
                 {tmpl.niche && tmpl.niche !== "general" && (
-                  <span className="mt-1 inline-flex w-fit items-center gap-1 rounded bg-lime-400/10 px-1.5 py-0.5 text-[10px] font-medium text-lime-300">
+                  <span className="mt-1 inline-flex w-fit items-center gap-1 rounded border border-black/10 bg-amber-400/25 px-1.5 py-0.5 text-[10px] font-semibold text-black">
                     <Tag className="h-2.5 w-2.5" /> {tmpl.niche}
                   </span>
                 )}
@@ -243,7 +250,7 @@ export default function PipelineCatalog() {
                   type="button"
                   onClick={() => launchFromTemplate(tmpl)}
                   disabled={launching === tmpl.id}
-                  className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-lg bg-lime-400 px-3 py-2 text-xs font-semibold text-black transition-colors hover:bg-lime-300 disabled:opacity-50"
+                  className="xa-gold mt-4 flex w-full items-center justify-center gap-1.5 rounded-lg border border-black px-3 py-2 text-xs font-bold transition-all hover:brightness-105 disabled:opacity-60"
                 >
                   {launching === tmpl.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ArrowRight className="h-3.5 w-3.5" />}
                   {launching === tmpl.id ? "Starting…" : "Start Pipeline"}
@@ -265,18 +272,20 @@ export default function PipelineCatalog() {
                 className="group flex flex-col rounded-xl border border-white/10 bg-zinc-950 p-4 transition-colors hover:border-lime-400/40"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-lime-400/10">
-                    <Wrench className="h-4.5 w-4.5 text-lime-400" />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-black/10 bg-black/[0.03]">
+                    <Wrench className="h-4 w-4 text-black" />
                   </div>
                   {tool.quality_tier && (
                     <span className={cn(
-                      "rounded-full px-2 py-0.5 text-[10px] font-bold",
-                      tool.quality_tier === "ultra" ? "bg-lime-400/20 text-lime-300" : "bg-white/10 text-white/60"
+                      "rounded-full border px-2 py-0.5 text-[10px] font-bold",
+                      tool.quality_tier === "ultra"
+                        ? "border-black/10 bg-amber-400/25 text-black"
+                        : "border-black/10 bg-black/[0.04] text-black/60"
                     )}>{tool.quality_tier}</span>
                   )}
                 </div>
                 <h3 className="mt-3 text-sm font-semibold text-white">{tool.name}</h3>
-                <span className="mt-1 inline-flex w-fit items-center gap-1 rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-medium text-white/60">
+                <span className="mt-1 inline-flex w-fit items-center gap-1 rounded border border-black/10 bg-black/[0.04] px-1.5 py-0.5 text-[10px] font-semibold text-black/60">
                   <Sparkles className="h-2.5 w-2.5" /> {tool.step}
                 </span>
                 {tool.niche && tool.niche !== "general" && (
