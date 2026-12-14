@@ -56,10 +56,10 @@ export default function MarketingNav() {
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
           {/* Logo left — 2x size (was h-10 w-10, now h-16 w-16) */}
           <Link to="/" className="flex items-center gap-2">
-            <Image src={LOGO_ICON} alt="Xtreme AI" className="h-16 w-16" fittingType="fit" />
+            <Image src={LOGO_ICON} alt="Xtreme Builder" className="h-16 w-16" fittingType="fit" />
             <div className="leading-tight">
-              <div className="text-base font-bold text-black">Xtreme AI</div>
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-amber-600">Growth Factory</div>
+              <div className="text-base font-bold text-black">Xtreme Builder</div>
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-amber-600">Auto Builder</div>
             </div>
           </Link>
 
