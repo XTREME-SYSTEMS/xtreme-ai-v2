@@ -1,0 +1,110 @@
+{
+  "name": "KnowledgeEntry",
+  "type": "object",
+  "description": "One fact in the shared company knowledge system. Entries are grouped by category, carry their source, and must be approved before the assistant may rely on them.",
+  "properties": {
+    "company_id": {
+      "type": "string",
+      "description": "CompanyProfile this fact belongs to"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "brand",
+        "product",
+        "service",
+        "process",
+        "pricing",
+        "customer",
+        "industry",
+        "person",
+        "other"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "green",
+        "yellow",
+        "orange",
+        "pink",
+        "gray",
+        "gray",
+        "gray"
+      ],
+      "default": "other"
+    },
+    "title": {
+      "type": "string"
+    },
+    "content": {
+      "type": "string",
+      "description": "The fact itself, written so an agent can act on it"
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "number",
+      "default": 70,
+      "description": "0-100 confidence that this is accurate"
+    },
+    "approved": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "company_id",
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

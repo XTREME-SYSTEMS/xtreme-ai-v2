@@ -5,7 +5,7 @@ import {
   Activity, ClipboardList, BarChart3, Network, LayoutDashboard, Megaphone,
   Building2, ShieldAlert, Database, FlaskConical, Brain, Lightbulb, Palette,
   Monitor, BookMarked, Dna, Plug, Package, Tag, UserPlus, CheckCircle,
-  ScrollText, Bot,
+  ScrollText, Bot, Mic, Map,
 } from "lucide-react";
 import { UNIFIED_BUILD_STEPS } from "@/lib/unifiedSteps";
 
@@ -18,7 +18,7 @@ import { UNIFIED_BUILD_STEPS } from "@/lib/unifiedSteps";
 // ─────────────────────────────────────────────────────────────────────────
 
 export const PRIMARY_NAV = [
-  { to: "/autonomous-system", label: "Overview", icon: Activity, end: true },
+  { to: "/operator", label: "Dashboard", icon: Activity, end: true },
 ];
 
 const BUILD_TIMELINE = UNIFIED_BUILD_STEPS.map((step) => ({
@@ -179,6 +179,9 @@ export const NAV_GROUPS = [
       {
         title: "AI Team",
         items: [
+          { to: "/voice-console", label: "Voice Console", icon: Mic },
+          { to: "/knowledge", label: "Company Knowledge", icon: BookOpen },
+          { to: "/roadmap", label: "System Roadmap", icon: Map },
           { to: "/council-chamber", label: "Council Chamber", icon: Brain },
           { to: "/architect", label: "AI Chief Architect", icon: Brain },
           { to: "/vision-cortex", label: "Vision Cortex", icon: Eye },

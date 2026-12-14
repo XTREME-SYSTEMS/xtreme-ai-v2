@@ -1,0 +1,83 @@
+{
+  "name": "SystemPhase",
+  "type": "object",
+  "description": "One phase of the operating system roadmap. Phases are dependency-ordered: a phase starts only when the phases it depends on are done. Each phase carries its workstreams, exit criteria and current state.",
+  "properties": {
+    "number": {
+      "type": "number",
+      "description": "Position in the dependency order"
+    },
+    "name": {
+      "type": "string"
+    },
+    "objective": {
+      "type": "string",
+      "description": "What this phase exists to achieve"
+    },
+    "workstreams": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The parallel tracks inside this phase"
+    },
+    "depends_on": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "description": "Phase numbers that must be complete first"
+    },
+    "exit_criteria": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "blocked",
+        "ready",
+        "in_progress",
+        "done"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "yellow",
+        "green"
+      ],
+      "default": "blocked"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "number",
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
