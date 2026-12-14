@@ -80,7 +80,7 @@ export default function Layout() {
     <div className="flex h-screen bg-white text-black">
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-[228px] transform flex-col border-r border-black/40 bg-[#0b0b0c] transition-transform md:static md:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-[262px] transform flex-col border-r border-black/40 bg-[#0b0b0c] transition-transform md:static md:translate-x-0",
           open ? "translate-x-0" : "-translate-x-full"
         )}
       >
@@ -106,12 +106,12 @@ export default function Layout() {
                 onClick={closeSidebar}
                 className={({ isActive }) =>
                   cn(
-                    "mb-1 flex items-center gap-2 rounded-full px-3 py-2 text-[12.5px] font-semibold transition-colors",
+                    "mb-1.5 flex items-center gap-2.5 rounded-full px-3.5 py-3 text-[15px] font-semibold transition-colors",
                     isActive ? "xa-gold text-black" : "text-white/75 hover:bg-white/10 hover:text-white"
                   )
                 }
               >
-                <Icon className="h-4 w-4 shrink-0" />
+                <Icon className="h-[19px] w-[19px] shrink-0" />
                 <span className="truncate">{item.label}</span>
               </NavLink>
             );
@@ -127,11 +127,11 @@ export default function Layout() {
                     type="button"
                     onClick={() => setExpanded(isOpen ? null : group.key)}
                     className={cn(
-                      "flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[12.5px] transition-colors",
+                      "flex w-full items-center gap-2.5 rounded-lg px-3 py-3 text-left text-[15px] transition-colors",
                       ownsActive ? "text-white" : "text-white/65 hover:bg-white/5 hover:text-white"
                     )}
                   >
-                    <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded bg-white/10 text-[9px] font-bold text-white/70">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-white/10 text-[10px] font-bold text-white/70">
                       {gi + 1}
                     </span>
                     <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", DOT[group.key] || "bg-white/40")} />
@@ -143,7 +143,7 @@ export default function Layout() {
                     <div className="mb-1 ml-[26px] space-y-0.5 border-l border-white/10 pl-2">
                       {group.sections.map((section) => (
                         <div key={section.title} className="pb-1">
-                          <p className="px-1 pb-0.5 pt-1 text-[8px] font-bold uppercase tracking-[0.16em] text-white/25">
+                          <p className="px-1.5 pb-1 pt-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-white/30">
                             {section.title}
                           </p>
                           {section.items.map((item) => (
@@ -153,7 +153,7 @@ export default function Layout() {
                               onClick={closeSidebar}
                               className={({ isActive }) =>
                                 cn(
-                                  "block truncate rounded px-2 py-[5px] text-[11.5px] transition-colors",
+                                  "block truncate rounded px-2.5 py-[7px] text-[13px] transition-colors",
                                   isActive ? "xa-gold font-semibold text-black" : "text-white/55 hover:bg-white/5 hover:text-white"
                                 )
                               }

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { TaskListPanel } from "@/components/operator/TaskListPanel";
 import { AgentsPanel } from "@/components/operator/AgentsPanel";
+import { BuildPipelinePanel } from "@/components/operator/BuildPipelinePanel";
 import { Loader2 } from "lucide-react";
 
 const asItems = (res) => (Array.isArray(res) ? res : res?.items || []);
@@ -83,12 +84,14 @@ export default function OperatorDashboard() {
         <h1 className="mt-1 text-2xl font-bold tracking-tight text-black sm:text-[26px]">{today}</h1>
       </div>
 
+      <BuildPipelinePanel />
+
       {loading ? (
         <div className="flex items-center gap-2 rounded-xl border border-black/10 bg-white px-4 py-10 text-sm text-black/45">
-          <Loader2 className="h-4 w-4 animate-spin" /> Loading your operating desk…
+          <Loader2 className="h-4 w-4 animate-spin" /> Loading your desk…
         </div>
       ) : (
-        <>
+        <div className="grid items-start gap-4 md:grid-cols-2">
           <TaskListPanel
             tasks={tasks}
             onAdd={addTask}
@@ -101,8 +104,8 @@ export default function OperatorDashboard() {
               if (task) deleteTask(task);
             }}
           />
-          <AgentsPanel agents={agents} certified={certified} total={agents.length} />
-        </>
+          <AgentsPanel agents={agents} certified={certified} total={agents.length} compact />
+        </div>
       )}
     </div>
   );
