@@ -1,33 +1,27 @@
 import {
-  Radar, Hammer, TrendingUp, Users, ScrollText, Settings, Archive,
-  Layers, Boxes, Rocket, Eye, ShieldCheck, FileText, Factory, LayoutTemplate,
-  BookOpen, Sparkles, Copy, Wand2, Monitor, Box, Search, Target, ClipboardCheck,
-  Globe, MapPin, Plus, Crosshair, BarChart3, Activity, Dna, Network, Bot,
-  BookMarked, LayoutDashboard, Megaphone, UserPlus, Package, Tag, Plug,
-  ShieldAlert, CheckCircle, Database, FlaskConical, Brain, Lightbulb, Palette,
-  Building2, ClipboardList,
+  Radar, Hammer, TrendingUp, Users, Settings, Search, Target, ClipboardCheck,
+  Globe, MapPin, Plus, Layers, Boxes, Rocket, Eye, ShieldCheck, FileText,
+  Factory, LayoutTemplate, BookOpen, Sparkles, Box, Copy, Wand2, Crosshair,
+  Activity, ClipboardList, BarChart3, Network, LayoutDashboard, Megaphone,
+  Building2, ShieldAlert, Database, FlaskConical, Brain, Lightbulb, Palette,
+  Monitor, BookMarked, Dna, Plug, Package, Tag, UserPlus, CheckCircle,
+  ScrollText, Bot,
 } from "lucide-react";
 import { UNIFIED_BUILD_STEPS } from "@/lib/unifiedSteps";
 
 // ─────────────────────────────────────────────────────────────────────────
 // ADMIN NAVIGATION
-// The sidebar shows only the handful of surfaces used every day, then a
-// short row of grouped buttons. Each group opens a dropdown containing the
-// pages for that job. Anything legacy, internal or rarely touched lives in
-// the last group (Advanced).
+// The sidebar is the six jobs the business actually does, plus one overview.
+// Each job is a single button; its pages open grouped in a dropdown. Anything
+// that is setup, health, lab or legacy lives inside System.
 // Every entry points at a real route registered in src/App.jsx.
 // ─────────────────────────────────────────────────────────────────────────
 
 export const PRIMARY_NAV = [
-  { to: "/autonomous-system", label: "Pipeline Overview", icon: Bot, end: true },
-  { to: "/lead-engine", label: "Lead Engine", icon: Radar, end: true },
-  { to: "/product-catalog", label: "Product Catalog", icon: Package, end: true },
-  { to: "/build-studio", label: "Build Studio", icon: LayoutTemplate, end: true },
-  { to: "/council-chamber", label: "Council Chamber", icon: Brain, end: true },
-  { to: "/employee-portal", label: "Employee Portal", icon: Users, end: true },
+  { to: "/autonomous-system", label: "Overview", icon: Activity, end: true },
 ];
 
-const AUTO_BUILDER_STEP_ITEMS = UNIFIED_BUILD_STEPS.map((step) => ({
+const BUILD_TIMELINE = UNIFIED_BUILD_STEPS.map((step) => ({
   to: step.to,
   label: `${step.number}. ${step.label}`,
   icon: step.icon,
@@ -36,49 +30,56 @@ const AUTO_BUILDER_STEP_ITEMS = UNIFIED_BUILD_STEPS.map((step) => ({
 export const NAV_GROUPS = [
   {
     key: "leads",
-    label: "Leads & Prospecting",
+    label: "Leads",
     icon: Radar,
     sections: [
       {
-        title: "Find",
+        title: "Today",
         items: [
+          { to: "/lead-engine", label: "Lead Engine", icon: Radar },
           { to: "/discovery", label: "Business Discovery", icon: Search },
-          { to: "/idea-discovery", label: "Autonomous Discovery", icon: Radar },
-          { to: "/opportunities", label: "Search Opportunities", icon: Target },
           { to: "/audits", label: "Audits", icon: ClipboardCheck },
           { to: "/prospects", label: "Prospects", icon: Users },
         ],
       },
       {
-        title: "Domains & Markets",
+        title: "Opportunity",
+        items: [
+          { to: "/opportunities", label: "Search Opportunities", icon: Target },
+          { to: "/idea-discovery", label: "Autonomous Discovery", icon: Radar },
+          { to: "/markets", label: "Markets", icon: MapPin },
+          { to: "/markets/new", label: "New Market", icon: Plus },
+        ],
+      },
+      {
+        title: "Domains",
         items: [
           { to: "/domains", label: "Domains", icon: Globe },
           { to: "/domain-portfolio", label: "Domain Portfolio", icon: Globe },
-          { to: "/domain-acquisition", label: "Domain Acquisition AI", icon: Radar },
-          { to: "/markets", label: "Markets", icon: MapPin },
-          { to: "/markets/new", label: "New Market", icon: Plus },
+          { to: "/domain-acquisition", label: "Domain Acquisition AI", icon: Crosshair },
         ],
       },
     ],
   },
   {
     key: "build",
-    label: "Build & Design",
+    label: "Build",
     icon: Hammer,
     sections: [
       {
-        title: "Pipeline",
+        title: "Production",
         items: [
-          { to: "/pipeline-catalog", label: "Pipeline Catalog", icon: Layers },
-          { to: "/build-queue", label: "Queue System", icon: Boxes },
+          { to: "/build-studio", label: "Build Studio", icon: LayoutTemplate },
           { to: "/auto-builder", label: "Auto Builder", icon: Rocket },
+          { to: "/build-queue", label: "Queue System", icon: Boxes },
+          { to: "/pipeline-catalog", label: "Pipeline Catalog", icon: Layers },
           { to: "/preview-factory", label: "Preview Factory", icon: Eye },
           { to: "/qa-repair", label: "QA & Repair", icon: ShieldCheck },
           { to: "/proposals", label: "Proposal Factory", icon: FileText },
         ],
       },
       {
-        title: "Assets & Templates",
+        title: "Assets",
         items: [
           { to: "/website-factory", label: "Website Factory", icon: Factory },
           { to: "/template-library", label: "Template Library", icon: LayoutTemplate },
@@ -96,17 +97,15 @@ export const NAV_GROUPS = [
           { to: "/rebrand-studio", label: "Rebrand Studio", icon: Wand2 },
         ],
       },
+      {
+        title: "Timeline",
+        items: BUILD_TIMELINE,
+      },
     ],
   },
   {
-    key: "timeline",
-    label: "Build Timeline",
-    icon: ClipboardList,
-    sections: [{ title: "Build Timeline", items: AUTO_BUILDER_STEP_ITEMS }],
-  },
-  {
-    key: "seo",
-    label: "SEO & Ranking",
+    key: "grow",
+    label: "Grow",
     icon: TrendingUp,
     sections: [
       {
@@ -114,7 +113,7 @@ export const NAV_GROUPS = [
         items: [
           { to: "/rank-engine", label: "Rank Engine", icon: TrendingUp },
           { to: "/ranking-monitor", label: "Ranking Monitor", icon: Activity },
-          { to: "/race-to-rank", label: "Race to Rank", icon: Rocket },
+          { to: "/race-to-rank", label: "Race To Rank", icon: Rocket },
           { to: "/seo-accelerator", label: "Page 1 Accelerator", icon: Crosshair },
           { to: "/seo-launch-pad", label: "SEO Launch Pad", icon: Rocket },
         ],
@@ -133,15 +132,17 @@ export const NAV_GROUPS = [
     ],
   },
   {
-    key: "crm",
-    label: "Sales & CRM",
+    key: "sell",
+    label: "Sell",
     icon: Users,
     sections: [
       {
-        title: "Overview",
+        title: "Pipeline",
         items: [
-          { to: "/business-suite", label: "Suite Dashboard", icon: LayoutDashboard, end: true },
+          { to: "/business-suite", label: "Suite Dashboard", icon: LayoutDashboard },
           { to: "/pipeline", label: "Sales Pipeline", icon: TrendingUp },
+          { to: "/crm/deals", label: "Deals", icon: TrendingUp },
+          { to: "/crm/quotes", label: "Quotes", icon: FileText },
         ],
       },
       {
@@ -149,77 +150,92 @@ export const NAV_GROUPS = [
         items: [
           { to: "/crm/contacts", label: "Contacts", icon: Users },
           { to: "/crm/accounts", label: "Accounts", icon: Building2 },
-          { to: "/crm/deals", label: "Deals", icon: TrendingUp },
           { to: "/crm/activities", label: "Activities", icon: ClipboardCheck },
           { to: "/crm/campaigns", label: "Campaigns", icon: Megaphone },
-          { to: "/crm/quotes", label: "Quotes", icon: FileText },
         ],
       },
       {
         title: "Documents",
         items: [
           { to: "/esign/documents", label: "E-Sign Documents", icon: ShieldCheck },
+          { to: "/approvals", label: "Approvals", icon: CheckCircle },
+        ],
+      },
+      {
+        title: "Money",
+        items: [
+          { to: "/billing/invoices", label: "Invoices", icon: ScrollText },
+          { to: "/billing/expenses", label: "Expenses", icon: ScrollText },
+          { to: "/receipts", label: "Receipts", icon: ScrollText },
         ],
       },
     ],
   },
   {
-    key: "billing",
-    label: "Billing",
-    icon: ScrollText,
+    key: "agents",
+    label: "Agents",
+    icon: Brain,
     sections: [
       {
-        title: "Billing",
+        title: "AI Team",
         items: [
-          { to: "/billing/invoices", label: "Invoices", icon: ScrollText },
-          { to: "/billing/expenses", label: "Expenses", icon: ScrollText },
-          { to: "/receipts", label: "Receipts", icon: ScrollText },
-          { to: "/approvals", label: "Approvals", icon: CheckCircle },
+          { to: "/council-chamber", label: "Council Chamber", icon: Brain },
+          { to: "/architect", label: "AI Chief Architect", icon: Brain },
+          { to: "/vision-cortex", label: "Vision Cortex", icon: Eye },
+        ],
+      },
+      {
+        title: "Team",
+        items: [
+          { to: "/employee-portal", label: "Employee Portal", icon: Users },
+          { to: "/employee-management", label: "Employee Management", icon: UserPlus },
         ],
       },
     ],
   },
   {
     key: "system",
-    label: "System & Admin",
+    label: "System",
     icon: Settings,
     sections: [
       {
         title: "Setup",
         items: [
-          { to: "/client-setup", label: "Client Setup", icon: UserPlus },
-          { to: "/employee-management", label: "Employee Management", icon: Users },
+          { to: "/settings", label: "Settings", icon: Settings },
+          { to: "/connectors", label: "Connectors", icon: Plug },
           { to: "/admin-packages", label: "Package Gallery", icon: Package },
           { to: "/admin-promo-codes", label: "Promo Codes", icon: Tag },
           { to: "/admin-domain-purchase", label: "Domain Purchaser", icon: Globe },
         ],
       },
       {
-        title: "System",
+        title: "Health",
         items: [
-          { to: "/connectors", label: "Connectors", icon: Plug },
           { to: "/system-alerts", label: "System Alerts", icon: ShieldAlert },
           { to: "/system-optimization", label: "System Optimization", icon: Sparkles },
-          { to: "/settings", label: "Settings", icon: Settings },
+          { to: "/system-review", label: "System Review", icon: ClipboardCheck },
+          { to: "/test-lab", label: "Test Lab", icon: FlaskConical },
         ],
       },
-    ],
-  },
-  {
-    key: "advanced",
-    label: "Advanced",
-    icon: Archive,
-    sections: [
+      {
+        title: "Workspaces",
+        items: [
+          { to: "/client-portal", label: "Command Center", icon: LayoutDashboard },
+          { to: "/business-generator", label: "Client Pipeline", icon: UserPlus },
+          { to: "/portal-studio", label: "Xtreme AI Studio", icon: Hammer },
+          { to: "/projects", label: "Projects", icon: Layers },
+          { to: "/assistant", label: "Assistant", icon: Bot },
+        ],
+      },
       {
         title: "Labs",
         items: [
           { to: "/experiments", label: "Experiments", icon: FlaskConical },
-          { to: "/test-lab", label: "Test Lab", icon: FlaskConical },
-          { to: "/throw-the-book", label: "Throw The Book", icon: BookOpen },
-          { to: "/concepts", label: "Concepts", icon: Lightbulb },
           { to: "/brand-lab", label: "Brand Lab", icon: Palette },
           { to: "/website-lab", label: "Website Lab", icon: Monitor },
           { to: "/marketing-lab", label: "Marketing Lab", icon: Megaphone },
+          { to: "/concepts", label: "Concepts", icon: Lightbulb },
+          { to: "/throw-the-book", label: "Throw The Book", icon: BookOpen },
         ],
       },
       {
@@ -228,22 +244,15 @@ export const NAV_GROUPS = [
           { to: "/capabilities", label: "Capability Registry", icon: Boxes },
           { to: "/generators", label: "Generator Registry", icon: Factory },
           { to: "/sources", label: "Source Registry", icon: Database },
-        ],
-      },
-      {
-        title: "Intelligence",
-        items: [
           { to: "/industry-dna", label: "Industry DNA", icon: Dna },
           { to: "/playbooks", label: "Playbooks", icon: BookMarked },
-          { to: "/vision-cortex", label: "Vision Cortex (legacy)", icon: Eye },
-          { to: "/architect", label: "AI Chief Architect (legacy)", icon: Brain },
         ],
       },
       {
-        title: "Workspaces",
+        title: "Archive",
         items: [
-          { to: "/client-portal", label: "Command Center", icon: LayoutDashboard, end: true },
-          { to: "/portal-studio", label: "Xtreme AI Studio", icon: Hammer, end: true },
+          { to: "/client-setup", label: "Client Setup", icon: UserPlus },
+          { to: "/signatures", label: "Signatures", icon: ClipboardList },
         ],
       },
     ],
