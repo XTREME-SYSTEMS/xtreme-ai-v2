@@ -38,14 +38,14 @@ export default function ClientLayout({ user }) {
         <Image src={LOGO_ICON} alt="Xtreme Builder" className="h-10 w-10" fittingType="fit" />
         <div className="leading-tight">
           <div className="text-sm font-semibold text-white">Xtreme Builder</div>
-          <div className="text-[10px] uppercase tracking-wider text-amber-400">
+          <div className="text-[10px] uppercase tracking-wider text-white/45">
             {autoBuild.isActive ? "Auto Builder" : "Business Generator"}
           </div>
         </div>
         {autoBuild.isActive && (
           <button
             onClick={() => { autoBuild.clearActiveBuild(); navigate("/auto-builder"); }}
-            className="ml-2 flex items-center gap-1.5 rounded-md border border-amber-400 px-2.5 py-1.5 text-xs font-semibold text-amber-400 hover:bg-amber-400/10"
+            className="ml-2 flex items-center gap-1.5 rounded-md border border-white/20 px-2.5 py-1.5 text-xs font-semibold text-white/70 transition-colors hover:border-white hover:text-white"
           >
             <Hammer className="h-3.5 w-3.5" /> Back to Queue
           </button>
@@ -53,7 +53,7 @@ export default function ClientLayout({ user }) {
         {user?.role === "admin" && !autoBuild.isActive && (
           <button
             onClick={() => { setPreview(false); navigate("/client-portal"); }}
-            className="ml-2 flex items-center gap-1.5 rounded-md border border-amber-400 px-2.5 py-1.5 text-xs font-semibold text-amber-400 hover:bg-amber-400/10"
+            className="ml-2 flex items-center gap-1.5 rounded-md border border-white/20 px-2.5 py-1.5 text-xs font-semibold text-white/70 transition-colors hover:border-white hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Exit Preview
           </button>
@@ -63,8 +63,8 @@ export default function ClientLayout({ user }) {
           className={cn(
             "ml-auto flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors",
             studioOpen
-              ? "border-amber-400 bg-amber-400 text-black"
-              : "border-amber-400 text-amber-400 hover:bg-amber-400/10"
+              ? "border-white bg-white text-black"
+              : "border-white/20 text-white/70 hover:border-white hover:text-white"
           )}
         >
           <Sparkles className="h-3.5 w-3.5" />
