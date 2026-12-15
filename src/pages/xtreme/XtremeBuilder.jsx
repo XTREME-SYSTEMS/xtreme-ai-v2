@@ -6,6 +6,7 @@ import XtremeTopbar from "@/components/xtreme/XtremeTopbar";
 import XtremeComposer from "@/components/xtreme/XtremeComposer";
 import XtremePreview from "@/components/xtreme/XtremePreview";
 import XtremeTimeline from "@/components/xtreme/XtremeTimeline";
+import XtremeWorkspace from "@/components/xtreme/XtremeWorkspace";
 
 const STAGE_ORDER = ["plan", "research", "build", "validate", "deploy"];
 
@@ -259,6 +260,8 @@ export default function XtremeBuilder() {
                 </p>
               </div>
             )}
+
+            <XtremeWorkspace />
 
             {project?.brief && (
               <div className="mt-5 rounded-lg border border-[#1e1e1e] bg-[#101010] p-3">
