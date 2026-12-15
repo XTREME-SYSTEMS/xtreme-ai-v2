@@ -310,8 +310,8 @@
 .rounded-md[class*="border-"]:hover,
 .rounded-2xl[class*="border-"]:hover,
 .rounded-sm[class*="border-"]:hover {
-  border-color: hsl(var(--foreground) / 0.35);
-  box-shadow: none;
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 1px hsl(var(--primary) / 0.3), 0 0 14px -3px hsl(var(--primary) / 0.45);
 }
 
 /* ============================================================

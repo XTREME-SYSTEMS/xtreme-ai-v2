@@ -13,10 +13,6 @@ import { ThemeProvider } from '@/lib/ThemeContext';
 import { PreviewProvider } from '@/lib/PreviewContext';
 import Layout from '@/components/Layout';
 import CommandCenter from '@/pages/CommandCenter';
-import OperatorDashboard from '@/pages/OperatorDashboard';
-import SystemRoadmap from '@/pages/SystemRoadmap';
-import CompanyKnowledge from '@/pages/CompanyKnowledge';
-import VoiceConsole from '@/pages/VoiceConsole';
 import Dashboard from '@/pages/Dashboard';
 import BusinessDiscovery from '@/pages/BusinessDiscovery';
 import Prospects from '@/pages/Prospects';
@@ -165,7 +161,7 @@ const AuthenticatedApp = () => {
   // Render the main app
   return (
     <Routes>
-      <Route path="/" element={isAuthenticated && new URLSearchParams(window.location.search).get('view') !== 'site' ? <Navigate to="/operator" replace /> : <Marketing />} />
+      <Route path="/" element={isAuthenticated && new URLSearchParams(window.location.search).get('view') !== 'site' ? <Navigate to="/business-generator" replace /> : <Marketing />} />
       <Route path="/pricing" element={<Pricing />} />
       <Route path="/ThankYou" element={<ThankYou />} />
       <Route path="/seo/:slug" element={<SeoLanding />} />
@@ -183,10 +179,6 @@ const AuthenticatedApp = () => {
       <Route path="/oauth/consent" element={<OAuthConsent />} />
       <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
         <Route element={<Layout />}>
-          <Route path="/operator" element={<OperatorDashboard />} />
-          <Route path="/roadmap" element={<SystemRoadmap />} />
-          <Route path="/knowledge" element={<CompanyKnowledge />} />
-          <Route path="/voice-console" element={<VoiceConsole />} />
           <Route path="/client-portal" element={<Dashboard />} />
           <Route path="/business-generator" element={<BusinessGenerator />} />
           <Route path="/projects" element={<Projects />} />
