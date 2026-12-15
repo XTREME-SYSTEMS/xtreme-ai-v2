@@ -134,6 +134,8 @@ import LeadEngine from '@/pages/LeadEngine';
 import CouncilChamber from '@/pages/CouncilChamber';
 import BuildStudio from '@/pages/BuildStudio';
 import PromptTransformer from '@/pages/PromptTransformer';
+import XtremeBuilder from '@/pages/xtreme/XtremeBuilder';
+import XtremePaths from '@/pages/xtreme/XtremePaths';
 import { PortalStudioProvider } from '@/lib/PortalStudioContext';
 import XtremeShell from '@/components/xtremeai/XtremeShell';
 import PortalStudio from '@/pages/portalstudio/PortalStudio';
@@ -285,6 +287,11 @@ const AuthenticatedApp = () => {
       <Route path="/build-studio" element={<BuildStudio />} />
       <Route path="/prompt-transformer" element={<PromptTransformer />} />
         </Route>
+      </Route>
+      {/* Xtreme Builder — full-screen workspace, deliberately outside the admin chrome. */}
+      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+        <Route path="/xtreme-builder" element={<XtremeBuilder />} />
+        <Route path="/xtreme-builder/paths" element={<XtremePaths />} />
       </Route>
       {/* Xtreme AI — mobile device shell with bottom tab bar. Isolated
           clone of the client portal for refinement, hardening, and branding. */}

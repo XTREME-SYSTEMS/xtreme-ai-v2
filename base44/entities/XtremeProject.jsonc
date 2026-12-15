@@ -1,0 +1,184 @@
+{
+  "name": "XtremeProject",
+  "type": "object",
+  "description": "A build managed by the Xtreme Builder autonomous factory. Holds the goal, operating mode, chosen delivery path, current stage, generated plan, validation evidence and deployment plan.",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "goal": {
+      "type": "string",
+      "description": "What the owner asked for, in their own words"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "hybrid",
+        "autonomous"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "green"
+      ],
+      "default": "hybrid"
+    },
+    "path": {
+      "type": "string",
+      "enum": [
+        "undecided",
+        "new_app",
+        "refactor"
+      ],
+      "enumColors": [
+        "gray",
+        "purple",
+        "yellow"
+      ],
+      "default": "undecided"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "planning",
+        "researching",
+        "building",
+        "validating",
+        "ready",
+        "blocked",
+        "live",
+        "paused",
+        "failed"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "yellow",
+        "blue",
+        "blue",
+        "green",
+        "red",
+        "green",
+        "gray",
+        "red"
+      ],
+      "default": "draft"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "plan",
+        "research",
+        "build",
+        "validate",
+        "deploy"
+      ],
+      "default": "plan"
+    },
+    "target": {
+      "type": "string",
+      "default": "AWS"
+    },
+    "region": {
+      "type": "string",
+      "default": "us-east-1"
+    },
+    "brief": {
+      "type": "string"
+    },
+    "architecture": {
+      "type": "object"
+    },
+    "acceptance_tests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validation": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "deploy_plan": {
+      "type": "object"
+    },
+    "preview_url": {
+      "type": "string"
+    },
+    "sandbox_ready": {
+      "type": "boolean",
+      "default": false
+    },
+    "spend_cap": {
+      "type": "number",
+      "default": 150
+    },
+    "spend_used": {
+      "type": "number",
+      "default": 0
+    },
+    "error": {
+      "type": "string"
+    },
+    "logs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "goal"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
