@@ -1,29 +1,30 @@
 {
-  "name": "Xtreme AI — Growth Operating System",
-  "short_name": "Xtreme AI",
-  "description": "AI-powered growth operating system — research, strategy, and lead generation for local businesses.",
-  "start_url": "/",
+  "name": "Xtreme Builder — Xtreme Polishing Systems",
+  "short_name": "Xtreme Builder",
+  "description": "Autonomous build factory for Xtreme Polishing Systems — plan, build, validate and deploy from one command.",
+  "start_url": "/xtreme-builder",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#000000",
+  "background_color": "#0a0a0a",
   "theme_color": "#FFEA00",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "https://media.base44.com/images/public/6a79444e821211169a147eee/05f4ddd7e_ChatGPTImageAug24202605_39_33PM.png",
+      "src": "https://base44.app/api/apps/6a79444e821211169a147eee/files/mp/public/6a79444e821211169a147eee/a5b929571bbe01cae9a1b099cad08e75_xtreme-logo.jpg",
       "sizes": "192x192",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "https://media.base44.com/images/public/6a79444e821211169a147eee/05f4ddd7e_ChatGPTImageAug24202605_39_33PM.png",
+      "src": "https://base44.app/api/apps/6a79444e821211169a147eee/files/mp/public/6a79444e821211169a147eee/a5b929571bbe01cae9a1b099cad08e75_xtreme-logo.jpg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "https://media.base44.com/images/public/6a79444e821211169a147eee/05f4ddd7e_ChatGPTImageAug24202605_39_33PM.png",
+      "src": "https://base44.app/api/apps/6a79444e821211169a147eee/files/mp/public/6a79444e821211169a147eee/a5b929571bbe01cae9a1b099cad08e75_xtreme-logo.jpg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "maskable"
     }
   ]

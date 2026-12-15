@@ -12,13 +12,19 @@ const STATUS_DOT = {
 export default function XtremeSidebar({ projects, activeId, onSelect, onNew }) {
   return (
     <aside className="flex h-full flex-col border-r border-[#1e1e1e] bg-[#0d0d0d]">
-      <div className="flex items-center gap-2 border-b border-[#1e1e1e] px-4 py-3">
-        <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#FFEA00]">
-          <Layers className="h-4 w-4 text-black" />
-        </div>
-        <div className="leading-tight">
-          <div className="text-[13px] font-bold tracking-tight text-[#f5f5f5]">XTREME</div>
-          <div className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#FFEA00]">Builder</div>
+      <div className="flex items-center gap-2 border-b border-[#1e1e1e] px-3 py-3">
+        <img
+          src="https://base44.app/api/apps/6a79444e821211169a147eee/files/mp/public/6a79444e821211169a147eee/a5b929571bbe01cae9a1b099cad08e75_xtreme-logo.jpg"
+          alt="Xtreme Polishing Systems"
+          className="h-9 w-9 shrink-0 rounded-md bg-white object-contain p-0.5"
+        />
+        <div className="min-w-0 leading-tight">
+          <div className="truncate text-[11px] font-extrabold tracking-tight text-[#f5f5f5]">
+            XTREME POLISHING
+          </div>
+          <div className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#FFEA00]">
+            Builder
+          </div>
         </div>
       </div>
 

@@ -1,14 +1,13 @@
 {
   "name": "XtremeProject",
   "type": "object",
-  "description": "A build managed by the Xtreme Builder autonomous factory. Holds the goal, operating mode, chosen delivery path, current stage, generated plan, validation evidence and deployment plan.",
+  "description": "A build managed by the Xtreme Builder autonomous factory. Holds the goal, operating mode, chosen delivery path, current stage, generated plan, mockup approval, validation evidence and deployment plan.",
   "properties": {
     "name": {
       "type": "string"
     },
     "goal": {
-      "type": "string",
-      "description": "What the owner asked for, in their own words"
+      "type": "string"
     },
     "mode": {
       "type": "string",
@@ -118,6 +117,30 @@
     "sandbox_ready": {
       "type": "boolean",
       "default": false
+    },
+    "mockup_url": {
+      "type": "string",
+      "description": "Visual mockup shown for approval before deploy"
+    },
+    "approval_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "pending"
+    },
+    "approval_note": {
+      "type": "string"
+    },
+    "deployed_url": {
+      "type": "string"
     },
     "spend_cap": {
       "type": "number",

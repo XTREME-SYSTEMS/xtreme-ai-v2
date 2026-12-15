@@ -124,6 +124,34 @@ export default function XtremeBuilder() {
     await loadProjects();
   };
 
+  const approve = async (decision) => {
+    if (!project) return;
+    await base44.entities.XtremeProject.update(project.id, {
+      approval_status: decision,
+      status: decision === "approved" ? "validating" : "blocked",
+    });
+    await loadProjects();
+  };
+
+  const deploy = async () => {
+    if (!project) return;
+    if (project.approval_status !== "approved") {
+      setError("Approve the visual mockup before deploying.");
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      await runStage(project.id, "deploy");
+      await loadProjects();
+      await loadRuns(project.id);
+    } catch (e) {
+      setError(e?.response?.data?.error || e?.message || "Deploy plan failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const changeMode = async (next) => {
     setMode(next);
     if (project) {
@@ -142,6 +170,16 @@ export default function XtremeBuilder() {
 
   return (
     <div className="flex h-screen w-full flex-col bg-[#0a0a0a] text-[#f5f5f5]">
+      <div className="flex items-center gap-2 border-b border-[#1e1e1e] bg-[#0d0d0d] px-3 py-2 lg:hidden">
+        <img
+          src="https://base44.app/api/apps/6a79444e821211169a147eee/files/mp/public/6a79444e821211169a147eee/a5b929571bbe01cae9a1b099cad08e75_xtreme-logo.jpg"
+          alt="Xtreme Polishing Systems"
+          className="h-7 w-7 rounded bg-white object-contain p-0.5"
+        />
+        <span className="text-[11px] font-extrabold tracking-tight text-[#f5f5f5]">XTREME POLISHING</span>
+        <span className="ml-auto text-[9px] font-bold uppercase tracking-[0.16em] text-[#FFEA00]">Builder</span>
+      </div>
+
       <div className="grid flex-1 grid-cols-1 overflow-hidden lg:grid-cols-[240px_minmax(0,1fr)_360px]">
         <div className="hidden overflow-y-auto lg:block">
           <XtremeSidebar
@@ -159,7 +197,7 @@ export default function XtremeBuilder() {
               mode={mode}
               onMode={changeMode}
               busy={busy}
-              onDeploy={runNext}
+              onDeploy={deploy}
               onRollback={runNext}
               onPause={togglePause}
             />
@@ -228,6 +266,56 @@ export default function XtremeBuilder() {
                   Brief
                 </h3>
                 <p className="whitespace-pre-wrap text-[12px] leading-relaxed text-[#c9c9c9]">{project.brief}</p>
+              </div>
+            )}
+
+            {project?.sandbox_ready && (
+              <div className="mt-5 rounded-lg border border-[#1e1e1e] bg-[#101010] p-3">
+                <div className="mb-2 flex items-center justify-between">
+                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b6b6b]">
+                    Visual mockup approval
+                  </h3>
+                  <span
+                    className={`rounded px-1.5 py-0.5 text-[9px] font-bold uppercase ${
+                      project.approval_status === "approved"
+                        ? "bg-[#4ADE80]/15 text-[#4ADE80]"
+                        : project.approval_status === "rejected"
+                        ? "bg-[#F87171]/15 text-[#F87171]"
+                        : "bg-[#FFEA00]/15 text-[#FFEA00]"
+                    }`}
+                  >
+                    {project.approval_status || "pending"}
+                  </span>
+                </div>
+
+                <div className="overflow-hidden rounded-md border border-[#242424] bg-[#0f0f0f]">
+                  <div className="h-20 bg-gradient-to-br from-[#1c1c1c] to-[#111]" />
+                  <div className="space-y-1.5 p-3">
+                    <div className="text-[12px] font-semibold text-[#e8e8e8]">{project.name}</div>
+                    <div className="text-[10px] text-[#6b6b6b]">
+                      {project.architecture?.frontend || "Frontend plan pending"} ·{" "}
+                      {project.architecture?.deploy || "AWS deploy"}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-2 flex gap-2">
+                  <button
+                    onClick={() => approve("approved")}
+                    className="flex-1 rounded-md bg-[#4ADE80] px-2 py-1.5 text-[11px] font-bold text-black transition-opacity hover:opacity-90"
+                  >
+                    Approve mockup
+                  </button>
+                  <button
+                    onClick={() => approve("rejected")}
+                    className="flex-1 rounded-md border border-[#2a2a2a] px-2 py-1.5 text-[11px] font-medium text-[#c9c9c9] transition-colors hover:border-[#F87171] hover:text-[#F87171]"
+                  >
+                    Request changes
+                  </button>
+                </div>
+                <p className="mt-1.5 text-[10px] text-[#5c5c5c]">
+                  Deploy stays locked until the mockup is approved.
+                </p>
               </div>
             )}
           </div>
