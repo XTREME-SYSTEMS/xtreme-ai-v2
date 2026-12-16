@@ -1,4 +1,5 @@
-import { Layers, Plus, Search, Settings, Circle } from "lucide-react";
+import { Link } from "react-router-dom";
+import { BookOpen, Globe, Plus, Circle } from "lucide-react";
 
 const STATUS_DOT = {
   planning: "#FFEA00",
@@ -65,18 +66,18 @@ export default function XtremeSidebar({ projects, activeId, onSelect, onNew }) {
       </div>
 
       <div className="mt-auto space-y-0.5 border-t border-[#1e1e1e] p-3">
-        {[
-          { icon: Search, label: "Research" },
-          { icon: Layers, label: "Templates" },
-          { icon: Settings, label: "Settings" },
-        ].map((item) => (
-          <button
-            key={item.label}
-            className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-[12px] text-[#9a9a9a] transition-colors hover:bg-[#141414] hover:text-[#e8e8e8]"
-          >
-            <item.icon className="h-3.5 w-3.5" /> {item.label}
-          </button>
-        ))}
+        <Link
+          to="/knowledge"
+          className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-[12px] text-[#9a9a9a] transition-colors hover:bg-[#141414] hover:text-[#e8e8e8]"
+        >
+          <BookOpen className="h-3.5 w-3.5" /> Knowledge
+        </Link>
+        <Link
+          to="/?view=site"
+          className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-[12px] text-[#9a9a9a] transition-colors hover:bg-[#141414] hover:text-[#e8e8e8]"
+        >
+          <Globe className="h-3.5 w-3.5" /> Marketing site
+        </Link>
       </div>
     </aside>
   );

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X, ChevronDown, LogIn, Home, DollarSign, Search, Wrench, Ticket, Heart, Mail } from "lucide-react";
+import { Menu, X, ChevronDown, LogIn, Home, DollarSign, Search, Ticket, Heart, Mail } from "lucide-react";
 import { LOGO_ICON } from "@/lib/brandAssets";
 import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
@@ -9,7 +9,6 @@ import AnnouncementBar from "@/components/marketing/AnnouncementBar";
 const CENTER_LINKS = [
   { to: "/#features", label: "Features" },
   { to: "/#pricing", label: "Pricing" },
-  { to: "/free-tools", label: "Free Tools" },
   { to: "/#solutions", label: "Solutions" },
   { to: "/#about", label: "About" },
 ];
@@ -20,7 +19,6 @@ const DROPDOWN_PAGES = [
   { to: "/", label: "Home", icon: Home },
   { to: "/pricing", label: "Pricing", icon: DollarSign },
   { to: "/free-audit", label: "Free Audit", icon: Search },
-  { to: "/free-tools", label: "Free Tools", icon: Wrench },
   { to: "/coupon", label: "Coupon", icon: Ticket },
   { to: "/about", label: "About", icon: Heart },
   { to: "/contact", label: "Contact", icon: Mail },

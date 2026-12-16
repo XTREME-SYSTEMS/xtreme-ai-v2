@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
-import { Loader2, AlertCircle, PlayCircle } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Loader2, AlertCircle, PlayCircle, BookOpen } from "lucide-react";
 import XtremeSidebar from "@/components/xtreme/XtremeSidebar";
 import XtremeTopbar from "@/components/xtreme/XtremeTopbar";
 import XtremeComposer from "@/components/xtreme/XtremeComposer";
@@ -178,7 +179,13 @@ export default function XtremeBuilder() {
           className="h-7 w-7 rounded bg-white object-contain p-0.5"
         />
         <span className="text-[11px] font-extrabold tracking-tight text-[#f5f5f5]">XTREME POLISHING</span>
-        <span className="ml-auto text-[9px] font-bold uppercase tracking-[0.16em] text-[#FFEA00]">Builder</span>
+        <Link
+          to="/knowledge"
+          className="ml-auto inline-flex items-center gap-1 rounded-md border border-[#2a2a2a] px-2 py-1 text-[10px] text-[#c9c9c9] transition-colors hover:border-[#FFEA00] hover:text-[#FFEA00]"
+        >
+          <BookOpen className="h-3 w-3" /> Knowledge
+        </Link>
+        <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#FFEA00]">Builder</span>
       </div>
 
       <div className="grid flex-1 grid-cols-1 overflow-hidden lg:grid-cols-[240px_minmax(0,1fr)_360px]">

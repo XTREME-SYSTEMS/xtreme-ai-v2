@@ -1,0 +1,95 @@
+{
+  "name": "KnowledgeDocument",
+  "type": "object",
+  "description": "Company knowledge base \u2014 each ingested URL becomes a document holding the extracted text, an AI summary, key facts and tags. The autonomous builder reads this as company-wide context.",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Document title \u2014 the page's own title, or a cleaned-up version of it"
+    },
+    "url": {
+      "type": "string",
+      "description": "Source URL that was ingested"
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "url",
+        "note"
+      ],
+      "enumColors": [
+        "blue",
+        "gray"
+      ],
+      "default": "url",
+      "description": "Where this knowledge came from"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Plain-language summary of what the source actually says"
+    },
+    "content": {
+      "type": "string",
+      "description": "Extracted readable text of the source"
+    },
+    "key_facts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Concrete facts, numbers, names and rules worth remembering"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Topics this source covers"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ready",
+        "failed"
+      ],
+      "enumColors": [
+        "green",
+        "red"
+      ],
+      "default": "ready"
+    },
+    "word_count": {
+      "type": "number",
+      "default": 0
+    },
+    "ingested_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

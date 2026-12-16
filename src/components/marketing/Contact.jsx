@@ -40,15 +40,15 @@ export default function Contact() {
                   <Link to="/pricing" className="group inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-bold text-black transition-all hover:bg-amber-300">
                     View Pricing <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Link>
-                  <Link to="/client-portal" className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-bold text-white transition-all hover:bg-white hover:text-black">
-                    Client Portal
+                  <Link to="/xtreme-builder" className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-bold text-white transition-all hover:bg-white hover:text-black">
+                    Open Builder
                   </Link>
                 </div>
               </div>
               <div className="rounded-2xl border border-amber-400/30 bg-amber-400/10 p-6">
                 <div className="text-sm font-semibold text-amber-400">Already a client?</div>
                 <p className="mt-1 text-sm text-white/70">Log in to your dashboard to track approvals, view brand packs, and get real-time updates.</p>
-                <Link to="/client-portal" className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-amber-400 hover:text-amber-300">Go to Dashboard <ArrowRight className="h-4 w-4" /></Link>
+                <Link to="/xtreme-builder" className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-amber-400 hover:text-amber-300">Go to Builder <ArrowRight className="h-4 w-4" /></Link>
               </div>
             </div>
           </div>

@@ -635,18 +635,6 @@
       "description": "Run the AI Chief Architect scan to generate visionary proposals"
     },
     {
-      "function_name": "visionCortexDiscover",
-      "description": "Discover new business ideas from web sources"
-    },
-    {
-      "function_name": "visionCortexValidate",
-      "description": "Validate and score discovered ideas using YC framework"
-    },
-    {
-      "function_name": "visionCortexProvision",
-      "description": "Provision a top idea into the Auto Builder pipeline"
-    },
-    {
       "function_name": "runAutonomousBuild",
       "description": "Run the autonomous build cycle \u2014 processes AutoBuilder steps"
     },

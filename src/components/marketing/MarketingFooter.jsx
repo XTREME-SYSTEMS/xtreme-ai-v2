@@ -30,7 +30,7 @@ const COLS = [
     links: [
       { label: "Login", to: "/login" },
       { label: "Try Demo", to: "/register" },
-      { label: "Client Dashboard", to: "/client-portal" },
+      { label: "Builder", to: "/xtreme-builder" },
       { label: "Free Audit", to: "/free-audit" },
     ],
   },
