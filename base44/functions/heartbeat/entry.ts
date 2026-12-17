@@ -1,5 +1,13 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import { dispatch } from '../../shared/generation.ts';
+import { withTimeout } from '../../shared/resilience.ts';
+import { classifyError } from '../../shared/errorClassifier.ts';
+
+// Queue limits. A worker holds a job on a lease; dispatch is killed before the
+// lease expires so a job can never hang the queue or be stolen mid-run.
+const LEASE_MS = 8 * 60 * 1000;
+const JOB_TIMEOUT_MS = 7 * 60 * 1000;
+const MAX_ATTEMPTS = 3;
 
 // 5-Minute Heartbeat — processes due GenerationJob queue entries.
 // Dispatches each job by job_type to the shared generation engine, which runs the
@@ -18,12 +26,21 @@ export default async function(req) {
     // Reclaim orphaned "running" jobs (crashed mid-execution) older than 10
     // minutes — reset them to "queued" so the heartbeat retries them instead
     // of leaving them stuck forever.
-    const staleCutoff = new Date(Date.now() - 10 * 60 * 1000);
+    // Lease-based reclaim: ONLY jobs whose lease has expired are eligible.
+    // A live job (lease still in the future) is never stolen from its worker.
+    const legacyCutoff = new Date(Date.now() - 10 * 60 * 1000).toISOString();
     const stuck = await sr.entities.GenerationJob.filter({ status: "running" }, "-created_date", 20).catch(() => []);
     for (const j of stuck || []) {
-      const touched = j.updated_date ? new Date(j.updated_date) : null;
-      if (!touched || touched < staleCutoff) {
-        await sr.entities.GenerationJob.update(j.id, { status: "queued", error: "reclaimed from stuck running" }).catch(() => {});
+      if (j.lease_owner === "inline_sync") continue; // synchronous work, not a queued job
+      const leaseExpired = j.lease_expires_at && j.lease_expires_at < nowIso;
+      const legacyStale = !j.lease_expires_at && j.updated_date && j.updated_date < legacyCutoff;
+      if (leaseExpired || legacyStale) {
+        await sr.entities.GenerationJob.update(j.id, {
+          status: "queued",
+          lease_owner: "",
+          lease_expires_at: "",
+          error: "reclaimed from expired lease",
+        }).catch(() => {});
       }
     }
 
@@ -43,26 +60,52 @@ export default async function(req) {
       processed++;
       const attempt = (job.attempt_count || 0) + 1;
 
-      try {
-        // Mark as running
-        await sr.entities.GenerationJob.update(job.id, { status: "running", attempt_count: attempt });
+      const workerId = `${nowIso}:${Math.random().toString(36).slice(2, 10)}`;
 
-        // Execute the actual generation work for this job_type
-        const result = await dispatch(job, base44);
+      try {
+        // Atomic claim: stamp the lease, then confirm we still own it. If another
+        // worker claimed the same job, we skip instead of running it twice.
+        await sr.entities.GenerationJob.update(job.id, {
+          status: "running",
+          attempt_count: attempt,
+          started_at: nowIso,
+          lease_owner: workerId,
+          lease_expires_at: new Date(Date.now() + LEASE_MS).toISOString(),
+        });
+        const claim = await sr.entities.GenerationJob.get(job.id).catch(() => null);
+        if (!claim || claim.lease_owner !== workerId) continue;
+
+        // Execute the work under a hard timeout so one job cannot stall the queue.
+        const result = await withTimeout(() => dispatch(job, base44), JOB_TIMEOUT_MS, `job:${job.job_type}`);
 
         // Mark complete and store a trimmed output summary
         await sr.entities.GenerationJob.update(job.id, {
           status: "complete",
           error: "",
+          error_class: "",
+          finished_at: new Date().toISOString(),
+          lease_owner: "",
+          lease_expires_at: "",
           output_ref: JSON.stringify(result).slice(0, 2000),
         });
         completed++;
       } catch (e) {
-        const errMsg = String(e).slice(0, 500);
+        // Classify the failure so self-heal knows whether to retry or escalate.
+        const classified = classifyError(e);
+        const errMsg = `${classified.class}: ${String(classified.message).slice(0, 480)}`;
+        console.error(`[heartbeat] job ${job.id} (${job.job_type}) attempt ${attempt} failed: ${errMsg}`);
 
-        if (attempt >= maxAttempts) {
+        if (attempt >= maxAttempts || attempt >= MAX_ATTEMPTS) {
           // Dead-letter after max retries
-          await sr.entities.GenerationJob.update(job.id, { status: "dead_letter", error: errMsg });
+          await sr.entities.GenerationJob.update(job.id, {
+            status: "dead_letter",
+            error: errMsg,
+            error_class: classified.class,
+            dead_lettered_at: new Date().toISOString(),
+            finished_at: new Date().toISOString(),
+            lease_owner: "",
+            lease_expires_at: "",
+          });
           deadLettered++;
           await sr.entities.Receipt.create({
             agent_or_workflow: "5min_heartbeat",
@@ -81,6 +124,9 @@ export default async function(req) {
             attempt_count: attempt,
             next_attempt_at: nextAttempt,
             error: errMsg,
+            error_class: classified.class,
+            lease_owner: "",
+            lease_expires_at: "",
           });
           failed++;
           await sr.entities.Receipt.create({

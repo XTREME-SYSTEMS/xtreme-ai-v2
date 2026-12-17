@@ -2,17 +2,24 @@
 // Invoked by the heartbeat dispatcher. Each runner: InvokeLLM -> persist -> enqueue next phase -> write receipt.
 // Production locks enforced: never enqueues domain purchase, DNS, deploy, paid media, messaging, or payments.
 
+import { withTimeout } from "./resilience.ts";
+
 function parseInput(job) {
   try { return JSON.parse(job.input_ref || "{}"); } catch { return {}; }
 }
 
 async function llm(base44, prompt, schema) {
-  return await base44.asServiceRole.integrations.Core.InvokeLLM({
-    prompt,
-    add_context_from_internet: true,
-    response_json_schema: schema,
-    model: "gemini_3_flash",
-  });
+  // Hard timeout so a stalled model call can never hang the queue worker.
+  return await withTimeout(
+    () => base44.asServiceRole.integrations.Core.InvokeLLM({
+      prompt,
+      add_context_from_internet: true,
+      response_json_schema: schema,
+      model: "gemini_3_flash",
+    }),
+    120000,
+    "generation:llm"
+  );
 }
 
 async function enqueue(base44, job_type, build_id, generator_id, input) {
@@ -35,6 +42,17 @@ async function enqueue(base44, job_type, build_id, generator_id, input) {
     status: "queued",
     input_ref: JSON.stringify(input),
   });
+  // Race guard: if a concurrent writer created the same key first, keep the
+  // oldest active job and drop ours so the pipeline never runs twice.
+  const sameKey = await sr.entities.GenerationJob.filter({ idempotency_key }, "created_date", 5).catch(() => []);
+  const activeNow = (sameKey || []).filter((j) => j.status === "queued" || j.status === "running");
+  if (activeNow.length > 1) {
+    const keeper = activeNow[0];
+    if (keeper.id !== job.id) {
+      await sr.entities.GenerationJob.delete(job.id).catch(() => {});
+      return keeper.id;
+    }
+  }
   return job.id;
 }
 

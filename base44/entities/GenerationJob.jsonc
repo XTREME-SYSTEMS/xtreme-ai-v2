@@ -1,7 +1,7 @@
 {
   "name": "GenerationJob",
   "type": "object",
-  "description": "Queue entry for the autonomous generation engine (heartbeat dispatcher) and the market-asset generator. Tracks job type, status, retries, idempotency, and results.",
+  "description": "Queue entry for the autonomous generation engine (heartbeat dispatcher) and the market-asset generator. Tracks job type, status, retries, idempotency, worker leases and results.",
   "properties": {
     "description": {
       "type": "string",
@@ -60,6 +60,22 @@
       "type": "number",
       "default": 0
     },
+    "lease_owner": {
+      "type": "string",
+      "description": "Worker that currently holds this job. Empty when the job is not being worked."
+    },
+    "lease_expires_at": {
+      "type": "string",
+      "description": "ISO timestamp when the current worker's lease expires. Only an expired lease may be reclaimed \u2014 a live job is never stolen."
+    },
+    "error_class": {
+      "type": "string",
+      "description": "Classified failure type from errorClassifier (transient, structural, schema, logic, dependency, timeout, unknown)."
+    },
+    "dead_lettered_at": {
+      "type": "string",
+      "description": "When the job was dead-lettered after hitting the attempt cap."
+    },
     "started_at": {
       "type": "string",
       "format": "date-time"
@@ -74,5 +90,27 @@
   },
   "required": [
     "job_type"
-  ]
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
 }

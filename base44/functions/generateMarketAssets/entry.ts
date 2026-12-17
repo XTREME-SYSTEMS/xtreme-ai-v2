@@ -27,6 +27,9 @@ export default async function(req) {
 
     const job = await base44.asServiceRole.entities.GenerationJob.create({
       market_id, job_type: jt, status: "running", started_at: new Date().toISOString(),
+      // Inline tracking record — runs synchronously, so the queue must never
+      // reclaim it as an orphaned job.
+      lease_owner: "inline_sync",
     });
 
     try {

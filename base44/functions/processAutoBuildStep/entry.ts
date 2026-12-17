@@ -35,6 +35,10 @@ const MARKETING_STEPS = ["profile", "vision", "strategy", "names", "content", "l
 const SYSTEM_STEPS = ["profile", "vision", "strategy", "architecture", "data_model", "ui_system", "codegen", "deploy", "system_review", "complete"];
 const SYSTEM_PRODUCT_TYPES = ["web_app", "ecommerce", "platform"];
 
+// A step lease. A build may only be taken over once its current step has run
+// longer than this, so a live step is never double-run.
+const STUCK_LEASE_MS = 10 * 60 * 1000;
+
 // Step key → UI route path. The UI pages add ROUTE PATHS to visited_steps
 // (e.g., "/system-architecture"), not step keys (e.g., "architecture").
 // The queue processor must use the same format so the timeline gates work.
@@ -306,13 +310,19 @@ Deno.serve(async (req: Request) => {
       return new Response(JSON.stringify({ error: "Build not found" }), { status: 404 });
     }
 
-    // Idempotency: don't start if already running (unless force=true)
-    if (build.status === "running" && !body.force) {
-      return new Response(JSON.stringify({
-        error: "Build is already running a step. Pass force=true to override.",
-        build_id: buildId,
-        current_step: build.current_step,
-      }), { status: 409 });
+    // Idempotency: never run the same build twice at once. A forced call may only
+    // take over a step whose lease has expired, so a live step is never double-run.
+    if (build.status === "running") {
+      const startedAt = build.step_started_at ? new Date(build.step_started_at).getTime() : 0;
+      const leaseExpired = !startedAt || Date.now() - startedAt > STUCK_LEASE_MS;
+      if (!body.force || !leaseExpired) {
+        return new Response(JSON.stringify({
+          error: "Build is already running a step. A forced override requires an expired step lease.",
+          build_id: buildId,
+          current_step: build.current_step,
+          lease_expired: leaseExpired,
+        }), { status: 409 });
+      }
     }
 
     // Mark running
